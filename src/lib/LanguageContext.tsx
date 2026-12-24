@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
 import { type Language, type SupportedLanguage, getTranslations, normalizeLanguage, loadLegacyTranslations } from "./i18n";
+import { IS_DE } from "./site";
 
 const STORAGE_KEY = "solimax_lang";
 
@@ -23,6 +24,8 @@ const detectBrowserLanguage = (): SupportedLanguage => {
     return normalizedStored;
   }
   
+  // solimax.de: німецька за замовчуванням; англійська — лише вибором у перемикачі.
+  if (IS_DE) return "de";
   const navLang = navigator.language.toLowerCase();
   return normalizeLanguage(navLang);
 };
