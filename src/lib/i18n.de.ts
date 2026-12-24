@@ -113,7 +113,7 @@ export const de: Record<TranslationKey, string> = {
     legalCompanyRegionValue: "Berlin",
     legalCompanyActivityValue: "Planung, Verkauf und Installation von Lösungen für erneuerbare Energien: Photovoltaik, Wärmepumpen, Batteriespeicher (BESS), Ladestationen für E-Autos",
     legalCompanyMarketsValue: "Deutschland · EU",
-    legalCompanySinceValue: "2020",
+    legalCompanySinceValue: "2026",
     legalCompanyImpressumTitle: "Verantwortlich für den Inhalt (Impressum)",
     legalCompanyImpressumP1: "Für den Inhalt der Website ist die Solimax UG (haftungsbeschränkt) verantwortlich. Kontakt bei Fragen zur Website: info@solimax.de.",
     legalCompanyDisclaimerTitle: "Haftungsausschluss (Disclaimer)",
@@ -780,7 +780,7 @@ export const de: Record<TranslationKey, string> = {
 
     // ONas page
     oNasHeroAlt: "Über uns",
-    oNasHeroBadge: "seit 2020 am Markt",
+    oNasHeroBadge: "Solimax UG · Berlin",
     oNasHeroTitle: "Konkret und professionell — unser Prinzip",
     oNasHeroSubtitle: "Ein sauberer Planet für künftige Generationen und maximal effiziente Lösungen für heute.",
     oNasStatsMarket: "am Markt seit",

@@ -6,7 +6,9 @@
 import type { TranslationKey } from "./i18n";
 
 export const enDeOverrides: Partial<Record<TranslationKey, string>> = {
-  legalPrivacyUpdated: "Last updated: September 2025 | solimax.de",
+  legalCompanySinceValue: "2026",
+  oNasHeroBadge: "Solimax UG · Berlin",
+  legalPrivacyUpdated: "Last updated: December 2026 | solimax.de",
   legalPrivacySection1P1: "This policy describes how personal data of solimax.de users is processed, especially data submitted through contact forms and the calculator.",
   legalPrivacySection1P2: "The controller of personal data is Solimax UG (haftungsbeschränkt). The controller can be contacted at info@solimax.de.",
   legalPrivacySection9P1: "The website may contain links to external websites. Such websites operate independently from solimax.de and may have their own privacy rules.",

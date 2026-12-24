@@ -24,31 +24,33 @@ Berliner Beauftragten für Datenschutz und Informationsfreiheit, Alt-Moabit 59�
 
 ## 3. Hosting
 
-Unsere Website wird bei ALL-INKL.COM – Neue Medien Münnich, Hauptstraße 68, 02742 Friedersdorf, Deutschland,
-gehostet. Beim Aufruf der Website verarbeitet der Hoster technisch notwendige Daten (IP-Adresse, Datum und Uhrzeit,
-aufgerufene Seite, Referrer, Browser und Betriebssystem) in Server-Logfiles. Zweck: sicherer und stabiler Betrieb.
-Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung (Art. 28
-DSGVO). Die Logfiles werden nach spätestens 7 Tagen gelöscht, sofern sie nicht zur Aufklärung eines
-Sicherheitsvorfalls benötigt werden.
+Unsere Website und die zugehörigen Server werden bei DigitalOcean, LLC, 101 6th Ave, New York, NY 10013, USA,
+in einem Rechenzentrum in Frankfurt am Main (Deutschland) betrieben. Beim Aufruf der Website werden technisch
+notwendige Daten (IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Referrer, Browser und Betriebssystem) in
+Server-Logfiles verarbeitet. Zweck: sicherer und stabiler Betrieb. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.
+Mit DigitalOcean besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO); für einen möglichen Zugriff aus
+den USA gelten das EU-US Data Privacy Framework sowie EU-Standardvertragsklauseln. Logfiles werden nach spätestens
+14 Tagen gelöscht, sofern sie nicht zur Aufklärung eines Sicherheitsvorfalls benötigt werden.
 
-## 4. Cookies und Einwilligungsverwaltung
+## 4. Cookies und lokale Speicherung
 
-Wir verwenden technisch notwendige Cookies (z. B. Warenkorb, Sitzung, Speicherung Ihrer Cookie-Auswahl). Rechtsgrundlage:
-§ 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs. 1 lit. b und f DSGVO.
+Wir verwenden nur technisch notwendige Speicherungen in Ihrem Browser (z. B. gewählte Sprache, Inhalt des
+Warenkorbs, Ihre Cookie-Auswahl). Rechtsgrundlage: § 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs. 1 lit. f DSGVO.
+Statistik-, Marketing- oder Tracking-Dienste setzen wir derzeit nicht ein; Schriftarten und alle Inhalte werden
+von unserem eigenen Server geladen. Ihre Auswahl können Sie jederzeit über „Cookie-Einstellungen“ im Footer ändern.
 
-Alle übrigen Cookies und vergleichbaren Technologien (z. B. eingebettete Videos, Statistik, Marketing) setzen wir nur
-mit Ihrer Einwilligung ein (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Ihre Einwilligung verwalten wir mit dem
-Plugin „CookieYes“ (cookie-law-info), das lokal auf unserem Server läuft. Sie können Ihre Auswahl jederzeit über den
-Link „Cookie-Einstellungen“ im Footer ändern oder widerrufen.
+## 5. Kontaktformular, Angebotsanfrage, Online-Berater
 
-## 5. Kontaktformular, E-Mail, Angebotsanfrage
-
-Wenn Sie uns über das Formular „Unverbindliches Angebot anfordern“, per E-Mail oder telefonisch kontaktieren,
+Wenn Sie uns über ein Formular (z. B. „Angebot anfordern“, Rechner), per E-Mail oder telefonisch kontaktieren,
 verarbeiten wir Ihre Angaben (z. B. Name, Kontaktdaten, Angaben zum Objekt) zur Bearbeitung Ihrer Anfrage und zur
 Erstellung eines Angebots. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen), im Übrigen
-Art. 6 Abs. 1 lit. f DSGVO. Die Formulare werden mit dem Plugin „Fluent Forms“ auf unserem Server verarbeitet. Die
-Daten werden gelöscht, sobald die Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten
-entgegenstehen.
+Art. 6 Abs. 1 lit. f DSGVO. Die Daten werden auf unseren Servern (Abschnitt 3) gespeichert und gelöscht, sobald die
+Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
+
+**Online-Berater (Chat):** Unser Chat-Berater ist ein KI-gestütztes System. Ihre Chat-Nachrichten werden zur
+Erzeugung der Antwort an den Dienst Groq, Inc., 400 Castro St, Mountain View, CA 94041, USA, übermittelt
+(Auftragsverarbeitung; Übermittlung in die USA auf Grundlage von EU-Standardvertragsklauseln). Bitte geben Sie im
+Chat keine sensiblen Daten ein. Rechtsgrundlage: Art. 6 Abs. 1 lit. b und f DSGVO.
 
 ## 6. Bestellungen im Online-Shop
 
@@ -58,8 +60,7 @@ Speditionsunternehmen weiter; zur Zahlungsabwicklung die erforderlichen Daten an
 Handels- und steuerrechtliche Unterlagen bewahren wir gemäß § 257 HGB und § 147 AO bis zu 10 Jahre auf
 (Art. 6 Abs. 1 lit. c DSGVO).
 
-**Zahlungsdienstleister:** [VOR SHOP-START ERGÄNZEN — z. B. Stripe Payments Europe Ltd., 1 Grand Canal Street Lower,
-Dublin 2, Irland; PayPal (Europe) S.à r.l. et Cie, S.C.A., 22–24 Boulevard Royal, L-2449 Luxemburg].
+**Zahlungsdienstleister:** Online-Zahlungen sind derzeit nicht aktiviert. Vor ihrer Einführung ergänzen wir hier den eingesetzten Zahlungsdienstleister.
 
 ## 7. Telefonischer KI-Assistent
 
@@ -79,24 +80,13 @@ Anfragen auf (z. B. Name, Rückrufnummer, Angaben zum Objekt, Terminwunsch).
   Daten verarbeiten kann, erfolgt die Übermittlung auf Grundlage des EU-US Data Privacy Framework bzw. von
   EU-Standardvertragsklauseln (Art. 46 DSGVO).
 * Speicherdauer: Gesprächsdaten zu einer Anfrage werden gelöscht, sobald sie für die Bearbeitung nicht mehr
-  erforderlich sind, spätestens nach [FRIST ERGÄNZEN, z. B. 90 Tagen]; Daten zu einem geschlossenen Vertrag nach den
+  erforderlich sind, spätestens nach 90 Tagen; Daten zu einem geschlossenen Vertrag nach den
   gesetzlichen Fristen. Es findet keine ausschließlich automatisierte Entscheidung im Sinne von Art. 22 DSGVO statt.
 
 ## 8. Eingebundene Dienste Dritter
 
-**Schriftarten:** Die auf der Website verwendeten Schriftarten werden lokal von unserem Server geladen; eine
-Verbindung zu Servern von Google findet dabei nicht statt.
-
-**YouTube-Videos:** Eingebettete Videos laden wir im erweiterten Datenschutzmodus (youtube-nocookie.com) und erst nach
-Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Anbieter: Google Ireland Limited, Gordon House, Barrow Street,
-Dublin 4, Irland.
-
-**Google reCAPTCHA:** [NUR FALLS AKTIV] Zum Schutz unserer Formulare vor Missbrauch setzen wir Google reCAPTCHA ein
-(Anbieter: Google Ireland Limited). Dabei werden u. a. IP-Adresse und Nutzungsverhalten an Google übermittelt.
-Rechtsgrundlage: Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).
-
-**Facebook/Meta:** [NUR FALLS EIN PIXEL ODER PLUGIN AKTIV IST — SONST STREICHEN; Links zu unserer Facebook-Seite
-sind einfache Links ohne Datenübertragung beim Seitenaufruf.]
+Wir binden keine Inhalte Dritter (z. B. Karten, Videos, Schriftarten, Social-Media-Plugins) ein, die beim
+Seitenaufruf Daten an Dritte übertragen. Links zu externen Seiten sind einfache Links.
 
 ## 9. Datensicherheit
 
