@@ -4,6 +4,7 @@ import ESGDashboard from "../components/ESGDashboard";
 import LeadFormSection from "../components/LeadFormSection";
 import PromoBanner from "../components/PromoBanner";
 import { useLanguage } from "../lib/LanguageContext";
+import { asset } from "../lib/site";
 
 export default function Biznes() {
   const { t } = useLanguage();
@@ -48,10 +49,10 @@ export default function Biznes() {
             loop
             playsInline
             preload="metadata"
-            poster="/pl/hero-biznes-poster.webp"
+            poster={asset("hero-biznes-poster.webp")}
             className="absolute inset-0 w-full h-full object-cover"
           >
-            <source src="/pl/hero-biznes-720.mp4" type="video/mp4" />
+            <source src={asset("hero-biznes-720.mp4")} type="video/mp4" />
           </video>
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent" />
@@ -159,7 +160,7 @@ export default function Biznes() {
 
             <div>
               <img loading="lazy" decoding="async" 
-                src="/pl/analysis-biznes.webp"
+                src={asset("analysis-biznes.webp")}
                 alt={t.biznesAnalysisAlt}
                 className="w-full rounded-xl object-contain"
                 style={{ aspectRatio: '4/3' }}
@@ -174,7 +175,7 @@ export default function Biznes() {
           <div className="grid gap-8 md:grid-cols-2 md:items-center">
             <div className="relative order-2 md:order-1">
               <img loading="lazy" decoding="async" 
-                src="/pl/solutions-biznes.webp"
+                src={asset("solutions-biznes.webp")}
                 alt={t.biznesSolutionsAlt}
                 className="w-full rounded-2xl object-contain"
                 style={{ aspectRatio: '4/3' }}
@@ -268,7 +269,7 @@ export default function Biznes() {
             </div>
 
             <div>
-              <img loading="lazy" decoding="async" src="/pl/team-biznes.webp" alt={t.biznesTeamAlt} className="w-full h-auto rounded-xl object-cover" width={1200} height={800} />
+              <img loading="lazy" decoding="async" src={asset("team-biznes.webp")} alt={t.biznesTeamAlt} className="w-full h-auto rounded-xl object-cover" width={1200} height={800} />
             </div>
           </div>
         </div>

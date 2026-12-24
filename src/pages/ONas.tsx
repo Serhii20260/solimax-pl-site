@@ -1,6 +1,7 @@
 // src/pages/ONas.tsx
 import LeadFormSection from "../components/LeadFormSection";
 import { useLanguage } from "../lib/LanguageContext";
+import { asset } from "../lib/site";
 
 export default function ONas() {
   const { t } = useLanguage();
@@ -12,7 +13,7 @@ export default function ONas() {
         <div className="absolute inset-0">
           <picture>
             <img loading="lazy" decoding="async"
-              src="/pl/hero-onas.webp"
+              src={asset("hero-onas.webp")}
               alt={t.oNasHeroAlt}
               className="w-full h-full object-cover"
             />
@@ -99,7 +100,7 @@ export default function ONas() {
               </p>
             </div>
             <div>
-              <img loading="lazy" decoding="async" src="/pl/onas-1.webp" alt={t.oNasCasesIntroAlt} className="h-56 md:h-72 w-full rounded-2xl object-cover shadow-sm" />
+              <img loading="lazy" decoding="async" src={asset("onas-1.webp")} alt={t.oNasCasesIntroAlt} className="h-56 md:h-72 w-full rounded-2xl object-cover shadow-sm" />
             </div>
           </div>
         </section>
@@ -110,7 +111,7 @@ export default function ONas() {
           </h2>
           <div className="grid gap-10 md:grid-cols-12 md:items-start">
             <div className="md:col-span-7">
-              <img loading="lazy" decoding="async" src="/pl/projekt-privat.webp" alt={t.oNasPrivateCaseAlt} className="w-full rounded-2xl shadow-sm" />
+              <img loading="lazy" decoding="async" src={asset("projekt-privat.webp")} alt={t.oNasPrivateCaseAlt} className="w-full rounded-2xl shadow-sm" />
             </div>
             <div className="md:col-span-5 space-y-4">
               <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-2 text-slate-700 text-sm sm:text-base shadow-sm">
@@ -163,7 +164,7 @@ export default function ONas() {
               </div>
             </div>
             <div className="md:col-span-7">
-              <img loading="lazy" decoding="async" src="/pl/projekt-biznes.webp" alt={t.oNasBusinessCaseAlt} className="aspect-[16/9] w-full rounded-2xl object-cover shadow-sm" />
+              <img loading="lazy" decoding="async" src={asset("projekt-biznes.webp")} alt={t.oNasBusinessCaseAlt} className="aspect-[16/9] w-full rounded-2xl object-cover shadow-sm" />
             </div>
           </div>
         </section>
@@ -174,7 +175,7 @@ export default function ONas() {
           </h2>
           <div className="grid gap-10 md:grid-cols-12 md:items-start">
             <div className="md:col-span-7">
-              <img loading="lazy" decoding="async" src="/pl/projekt-heatpump.webp" alt={t.oNasHeatPumpCaseAlt} className="aspect-[16/9] w-full rounded-2xl object-cover shadow-sm" />
+              <img loading="lazy" decoding="async" src={asset("projekt-heatpump.webp")} alt={t.oNasHeatPumpCaseAlt} className="aspect-[16/9] w-full rounded-2xl object-cover shadow-sm" />
             </div>
             <div className="md:col-span-5 space-y-4">
               <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-2 text-slate-700 text-sm sm:text-base shadow-sm">

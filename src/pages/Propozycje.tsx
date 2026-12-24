@@ -3,6 +3,8 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../lib/LanguageContext'
 import { priceLabelOf, PRICES } from '../lib/prices.generated'
+import { asset, IS_DE } from "../lib/site";
+import { localizePriceText } from "../lib/money";
 
 type PackageCard = {
   id: string
@@ -26,7 +28,7 @@ type PackageCard = {
  * й не дописується.
  */
 function CardPrice({ id, lang, note }: { id: string; lang: string; note: string }) {
-  const label = priceLabelOf(id, lang)
+  const label = localizePriceText(priceLabelOf(id, lang), lang)
   if (!label) return null
   const indicative = PRICES[id]?.indicative
   return (
@@ -44,7 +46,7 @@ export default function Propozycje() {
     id: 'anker-smart-system',
     title: 'Anker SOLIX Smart System',
     subtitle: 'Power Dock + 3× Solarbank 3 + 3× BP2700 + 12× RS40P',
-    image: '/pl/anker-smart-system.webp',
+    image: asset('anker-smart-system.webp'),
     features: [
       t.propozycjeAnkerSmartFeature1,
       t.propozycjeAnkerSmartFeature2,
@@ -59,7 +61,7 @@ export default function Propozycje() {
       id: 'anker-x1-5kw',
       title: t.propozycjeAnkerX1_5Title,
       subtitle: t.propozycjeAnkerX1_5Subtitle,
-      image: '/pl/anker-x1-5kwh.webp',
+      image: asset('anker-x1-5kwh.webp'),
       features: [
         t.propozycjeAnkerX1_5Feature1,
         t.propozycjeAnkerX1_5Feature2,
@@ -71,7 +73,7 @@ export default function Propozycje() {
       id: 'anker-x1-12kw',
       title: t.propozycjeAnkerX1_12Title,
       subtitle: t.propozycjeAnkerX1_12Subtitle,
-      image: '/pl/anker-x1-15kwh.webp',
+      image: asset('anker-x1-15kwh.webp'),
       features: [
         t.propozycjeAnkerX1_12Feature1,
         t.propozycjeAnkerX1_12Feature2,
@@ -86,7 +88,7 @@ export default function Propozycje() {
       id: 'bazik-8kw',
       kw: '8 kW',
       components: t.propozycjeBazik8Components,
-      image: '/pl/pakiet-deye.webp',
+      image: asset('pakiet-deye.webp'),
       features: [
         '18× Trina Vertex S+ 445W full black glass-glass',
         t.propozycjeBazik8Feature2,
@@ -98,7 +100,7 @@ export default function Propozycje() {
       id: 'bazik-10kw',
       kw: '10 kW',
       components: t.propozycjeBazik10Components,
-      image: '/pl/pakiet-deye.webp',
+      image: asset('pakiet-deye.webp'),
       features: [
         '22× Trina Vertex S+ 445W full black glass-glass',
         t.propozycjeBazik10Feature2,
@@ -110,7 +112,7 @@ export default function Propozycje() {
       id: 'bazik-12kw',
       kw: '12 kW',
       components: t.propozycjeBazik12Components,
-      image: '/pl/pakiet-deye-2.webp',
+      image: asset('pakiet-deye-2.webp'),
       features: [
         '27× Trina Vertex S+ 445W full black glass-glass',
         t.propozycjeBazik12Feature2,
@@ -125,7 +127,7 @@ export default function Propozycje() {
       id: 'premium-8kw',
       kw: '8 kW',
       components: 'Sigenergy 8 kW + 8 kWh + AIKO 475W',
-      image: '/pl/sigenergy-pakiet.webp',
+      image: asset('sigenergy-pakiet.webp'),
       features: [
         t.propozycjePremium8Feature1,
         t.propozycjePremium8Feature2,
@@ -137,7 +139,7 @@ export default function Propozycje() {
       id: 'premium-10kw',
       kw: '10 kW',
       components: 'Sigenergy 8 kW + 16 kWh + AIKO 475W',
-      image: '/pl/sigenergy-pakiet.webp',
+      image: asset('sigenergy-pakiet.webp'),
       features: [
         t.propozycjePremium10Feature1,
         t.propozycjePremium10Feature2,
@@ -149,7 +151,7 @@ export default function Propozycje() {
       id: 'premium-12kw',
       kw: '12 kW',
       components: 'Sigenergy 12 kW + 16 kWh + AIKO 475W',
-      image: '/pl/sigenergy-pakiet.webp',
+      image: asset('sigenergy-pakiet.webp'),
       features: [
         t.propozycjePremium12Feature1,
         t.propozycjePremium12Feature2,
@@ -161,8 +163,11 @@ export default function Propozycje() {
 
   // Одна сума дотації на всі чотири картки: наступна зміна правиться
   // в одному місці, а не в чотирьох.
-  const czystePowietrzeFeature =
-    language === 'pl'
+  const czystePowietrzeFeature = IS_DE
+    ? (language === 'en'
+      ? 'BEG funding (KfW 458) – grant of up to 70% for replacing the heating system with a heat pump; the amount depends, among other things, on household income'
+      : 'BEG-Förderung (KfW 458) – Zuschuss bis zu 70 % für den Heizungstausch gegen eine Wärmepumpe; die Höhe hängt u. a. vom Haushaltseinkommen ab')
+    : language === 'pl'
       ? 'Czyste Powietrze — do 35 200 zł na pompę powietrze-woda o podwyższonej klasie efektywności (poziom najwyższy; stan na 12.10.2026); wysokość zależy od dochodu'
       : 'Czyste Powietrze — up to 35,200 zł for an air-to-water heat pump of higher efficiency class (highest level; as of 12.10.2026); the amount depends on income'
 
@@ -173,7 +178,7 @@ export default function Propozycje() {
       model: 'Altherma 3 H MT 10 kW',
       tag: t.propozycjeHeatDaikinMtTag,
       temp: t.propozycjeHeatDaikinMtTemp,
-      image: '/pl/daikin-pakiet.webp',
+      image: asset('daikin-pakiet.webp'),
       features: [
         t.propozycjeHeatDaikinMtFeature1,
         t.propozycjeHeatDaikinMtFeature2,
@@ -190,7 +195,7 @@ export default function Propozycje() {
       model: 'Altherma 3 H HT 14 kW',
       tag: t.propozycjeHeatDaikinHtTag,
       temp: t.propozycjeHeatDaikinHtTemp,
-      image: '/pl/daikin-pakiet.webp',
+      image: asset('daikin-pakiet.webp'),
       features: [
         t.propozycjeHeatDaikinHtFeature1,
         t.propozycjeHeatDaikinHtFeature2,
@@ -207,9 +212,9 @@ export default function Propozycje() {
       model: 'aroTHERM Plus 7 kW R290',
       tag: t.propozycjeHeatVaillant7Tag,
       temp: t.propozycjeHeatVaillant7Temp,
-      image: '/pl/vaillant-pakiet.webp',
+      image: asset('vaillant-pakiet.webp'),
       features: [
-        'Jednostka zewnętrzna: Vaillant aroTHERM Plus VWL 75/6A',
+        IS_DE ? (language === 'en' ? 'Outdoor unit: Vaillant aroTHERM Plus VWL 75/6A' : 'Außeneinheit: Vaillant aroTHERM Plus VWL 75/6A') : 'Jednostka zewnętrzna: Vaillant aroTHERM Plus VWL 75/6A',
         t.propozycjeHeatVaillant7Feature2,
         t.propozycjeHeatBuffer80,
         t.propozycjeHeatR290Feature,
@@ -224,9 +229,9 @@ export default function Propozycje() {
       model: 'aroTHERM Plus 12 kW R290',
       tag: t.propozycjeHeatVaillant12Tag,
       temp: t.propozycjeHeatVaillant12Temp,
-      image: '/pl/vaillant-pakiet-12.webp',
+      image: asset('vaillant-pakiet-12.webp'),
       features: [
-        'Jednostka zewnętrzna: Vaillant aroTHERM Plus VWL 125/6A',
+        IS_DE ? (language === 'en' ? 'Outdoor unit: Vaillant aroTHERM Plus VWL 125/6A' : 'Außeneinheit: Vaillant aroTHERM Plus VWL 125/6A') : 'Jednostka zewnętrzna: Vaillant aroTHERM Plus VWL 125/6A',
         t.propozycjeHeatVaillant12Feature2,
         t.propozycjeHeatBuffer150,
         t.propozycjeHeatR290Feature,
@@ -242,40 +247,40 @@ export default function Propozycje() {
       id: 'biznes-30kw',
       kw: '30 kW',
       components: '2× Deye 15 kW + 65× Trina 460W',
-      image: '/pl/biznes-deye-30kw.webp',
+      image: asset('biznes-deye-30kw.webp'),
       features: [
         '65× Trina Vertex S+ 460W',
         t.propozycjeBusiness30Feature2,
         t.propozycjeBusiness30Feature3,
         t.propozycjeBusinessDocsFeature,
       ],
-      bessPL: '+42 000,00 zł z BESS',
+      bessPL: IS_DE ? `${localizePriceText('+42 000,00 zł')} ${language === 'en' ? 'with' : 'mit'} BESS` : '+42 000,00 zł z BESS',
     },
     {
       id: 'biznes-100kw',
       kw: '100 kW',
       components: '1× Sungrow SG110CX + 218× Trina 460W',
-      image: '/pl/biznes-sungrow.webp',
+      image: asset('biznes-sungrow.webp'),
       features: [
         '218× Trina Vertex S+ 460W',
         t.propozycjeBusiness100Feature2,
         t.propozycjeBusiness100Feature3,
         t.propozycjeBusinessDocsFeature,
       ],
-      bessPL: '+220 000,00 zł z PowerStack',
+      bessPL: IS_DE ? `${localizePriceText('+220 000,00 zł')} ${language === 'en' ? 'with' : 'mit'} PowerStack` : '+220 000,00 zł z PowerStack',
     },
     {
       id: 'biznes-200kw',
       kw: '200 kW',
       components: '2× Sungrow SG110CX + 435× Trina 460W',
-      image: '/pl/biznes-sungrow.webp',
+      image: asset('biznes-sungrow.webp'),
       features: [
         '435× Trina Vertex S+ 460W',
         t.propozycjeBusiness200Feature2,
         t.propozycjeBusiness200Feature3,
         t.propozycjeBusinessDocsFeature,
       ],
-      bessPL: '+440 000,00 zł z PowerStack',
+      bessPL: IS_DE ? `${localizePriceText('+440 000,00 zł')} ${language === 'en' ? 'with' : 'mit'} PowerStack` : '+440 000,00 zł z PowerStack',
     },
   ]
 
@@ -285,7 +290,7 @@ export default function Propozycje() {
       <section className="relative w-full min-h-[60vh] md:min-h-[72vh] lg:min-h-[75vh] overflow-hidden">
         <div className="absolute inset-0">
           <img loading="lazy" decoding="async"
-            src="/pl/hero-propozycje.webp"
+            src={asset("hero-propozycje.webp")}
             alt={t.propozycjeHeroAlt}
             className="absolute inset-0 w-full h-full object-cover"
           />
@@ -648,7 +653,7 @@ export default function Propozycje() {
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
               <div className="aspect-[4/3] overflow-hidden">
                 <img loading="lazy" decoding="async"
-                  src="/pl/carport-hybrid.webp"
+                  src={asset("carport-hybrid.webp")}
                   alt="Carport Hybrid 3F"
                   className="w-full h-full object-cover"
                 />
@@ -680,7 +685,7 @@ export default function Propozycje() {
             {/* Carport Premium DC EV */}
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
               <div className="aspect-[4/3] overflow-hidden">
-                <img loading="lazy" decoding="async" src="/pl/carport-premium.webp" alt="Carport Premium DC EV" className="w-full h-full object-cover"/>
+                <img loading="lazy" decoding="async" src={asset("carport-premium.webp")} alt="Carport Premium DC EV" className="w-full h-full object-cover"/>
               </div>
               <div className="p-6 flex-1">
                 <div className="flex items-center gap-2 mb-3">
@@ -709,7 +714,7 @@ export default function Propozycje() {
             {/* Carport Business Grid */}
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
               <div className="aspect-[4/3] overflow-hidden">
-                <img loading="lazy" decoding="async" src="/pl/carport-biznes.webp" alt="Carport Business Grid" className="w-full h-full object-cover"/>
+                <img loading="lazy" decoding="async" src={asset("carport-biznes.webp")} alt="Carport Business Grid" className="w-full h-full object-cover"/>
               </div>
               <div className="p-6 flex-1">
                 <div className="flex items-center gap-2 mb-3">

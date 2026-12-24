@@ -7,7 +7,18 @@ import { checklistAsTextBlock } from "../lib/checklist";
 import { useLanguage } from "../lib/LanguageContext";
 import type { Language } from "../lib/i18n";
 import { nearestPv, nearestHeatPump, isExactPvMatch, pvFit } from '../lib/calculator-prices.generated';
-import { NETTO_SUFFIX } from '../lib/prices.generated';
+import { CONTACT_EMAIL, IS_DE } from '../lib/site';
+import { eurToPln, formatEur, netSuffix, plnToEur } from '../lib/money';
+
+/**
+ * Жорстко вписані в калькулятор польські рядки. На solimax.pl повертається
+ * рівно польський рядок (як і було, незалежно від мови), на solimax.de —
+ * німецький або англійський.
+ */
+function dx(pl: string, de: string, en: string, lang?: string): string {
+  if (!IS_DE) return pl;
+  return lang === "en" ? en : de;
+}
 
 const PRICING_KEY = "solimax_pl_pricing_config_v1";
 
@@ -205,15 +216,18 @@ function fmtPLN(n: number, lang: Language = "pl") {
   // тож калькулятор показує «85 300 zł», а не «85 300,00 zł». Некругла сума
   // лишається з копійками й тим самим помітною.
   const digits = Number.isInteger(v) ? 0 : 2;
+  // solimax.de: суми рахуються в PLN, показуються в EUR за ТЕСТОВИМ курсом (money.ts).
+  if (IS_DE) return formatEur(plnToEur(v));
   return v.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }) + " zł";
 }
 
 /** Наша ціна: те саме число плюс єдиний на весь сайт суфікс. */
 function fmtNetto(n: number, lang: Language = "pl") {
-  return `${fmtPLN(n, lang)} ${lang === "en" ? NETTO_SUFFIX.en : NETTO_SUFFIX.pl}`;
+  return `${fmtPLN(n, lang)} ${netSuffix(lang)}`;
 }
 function fmtNum(n: number, digits = 1) {
-  return n.toFixed(digits);
+  // solimax.de: німецька десяткова кома (8,0 kWp).
+  return IS_DE ? n.toFixed(digits).replace(".", ",") : n.toFixed(digits);
 }
 function monthArrayAll() {
   return [1,2,3,4,5,6,7,8,9,10,11,12];
@@ -240,7 +254,7 @@ function defaultWizardData(): WizardData {
 
     manualDevices: [
       {
-        name: "Oświetlenie + AGD (szacunek)",
+        name: IS_DE ? "Beleuchtung + Haushaltsgeräte (Schätzung)" : "Oświetlenie + AGD (szacunek)",
         powerkW: 0.3,
         qty: 1,
         hoursPerDay: 6,
@@ -330,9 +344,11 @@ function computeResult(d: WizardData, cfgTyped: PricingConfig): CalcResult {
   
 
   // 1) Monthly BEFORE (use user costs directly)
-  const elecYear = typeof d.elecCostYearPLN === "number" ? d.elecCostYearPLN : 0;
+  // На solimax.de користувач вводить суми в EUR; модель рахує в PLN.
+  const toModel = (v: number) => (IS_DE ? eurToPln(v) : v);
+  const elecYear = typeof d.elecCostYearPLN === "number" ? toModel(d.elecCostYearPLN) : 0;
   const heatYear =
-    d.heatingCostYearPLN === "nie_wiem" ? 0 : typeof d.heatingCostYearPLN === "number" ? d.heatingCostYearPLN : 0;
+    d.heatingCostYearPLN === "nie_wiem" ? 0 : typeof d.heatingCostYearPLN === "number" ? toModel(d.heatingCostYearPLN) : 0;
   const monthlyBefore = (elecYear + heatYear) / 12;
 
   // 2) Estimate annual kWh demand
@@ -535,7 +551,8 @@ function computeResult(d: WizardData, cfgTyped: PricingConfig): CalcResult {
 
   // 8) Dotacje (simplified estimate)
   let dot = 0;
-  if (d.includeDotacje) {
+  // solimax.de: польські дотації не рахуємо; німецькі (BEG/KfW) у калькуляторі ще не змодельовані.
+  if (d.includeDotacje && !IS_DE) {
     if (d.dot_moj_prad) {
       dot += dotMP_PV;
       if (batteryKwh > 0) dot += dotMP_BAT;
@@ -627,12 +644,13 @@ function StepShell(props: {
   stepLabel?: string;
 }) {
   const { title, subtitle, step, total, children, onBack, onNext, nextDisabled, nextLabel, backLabel, stepLabel } = props;
+  const { language: shellLang } = useLanguage();
   return (
     <div id="calculator" className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-24 lg:px-8">
       <div className="max-w-3xl">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <div className="text-xs text-slate-500">{stepLabel || "Krok"} {step}/{total}</div>
+            <div className="text-xs text-slate-500">{stepLabel || dx("Krok", "Schritt", "Step", shellLang)} {step}/{total}</div>
             <h1 className="mt-2 text-2xl font-semibold">{title}</h1>
             {subtitle ? <p className="mt-2 text-slate-600">{subtitle}</p> : null}
           </div>
@@ -654,7 +672,7 @@ function StepShell(props: {
               onBack ? "border-slate-300 hover:bg-slate-50" : "border-slate-200 text-slate-400 cursor-not-allowed"
             }`}
           >
-            {backLabel || "Wstecz"}
+            {backLabel || dx("Wstecz", "Zurück", "Back", shellLang)}
           </button>
           <button
             type="button"
@@ -666,7 +684,7 @@ function StepShell(props: {
                 : "bg-emerald-600 text-white hover:bg-emerald-700"
             }`}
           >
-            {nextLabel ?? "Dalej"}
+            {nextLabel ?? dx("Dalej", "Weiter", "Next", shellLang)}
           </button>
         </div>
       </div>
@@ -934,7 +952,7 @@ export default function CalculatorWizard() {
                 {data.heatingCostYearPLN === "nie_wiem" ? t.calcDontKnowEnabled : t.calcDontKnow}
               </button>
               <div className="text-xs text-slate-500 self-center">
-                Jeśli „nie wiem”, wynik będzie bardziej orientacyjny.
+                {dx("Jeśli „nie wiem”, wynik będzie bardziej orientacyjny.", "Bei „weiß nicht“ ist das Ergebnis eher eine grobe Orientierung.", "If you choose “don't know”, the result will be more approximate.", language)}
               </div>
             </div>
           </Field>
@@ -948,7 +966,7 @@ export default function CalculatorWizard() {
       <div className="text-xs text-slate-500 flex items-center justify-between">
         <span>{t.calcUsingAdminPricing} </span>
         <button type="button" onClick={reloadCfg} className="underline hover:no-underline">
-          Odśwież ceny
+          {dx("Odśwież ceny", "Preise aktualisieren", "Refresh prices", language)}
         </button>
       </div>
     </StepShell>
@@ -956,7 +974,7 @@ export default function CalculatorWizard() {
 
   const manualStep = (
     <StepShell
-      title="Tryb zaawansowany — urządzenia i zużycie"
+      title={dx("Tryb zaawansowany — urządzenia i zużycie", "Erweiterter Modus — Geräte und Verbrauch", "Advanced mode — devices and consumption", language)}
       subtitle={t.calcManualSubtitle}
       step={uiStepIndex()}
       total={totalWithManual}
@@ -1067,7 +1085,7 @@ export default function CalculatorWizard() {
                   patch({ manualDevices: next.length ? next : data.manualDevices });
                 }}
               >
-                Usuń
+                {dx("Usuń", "Entfernen", "Remove", language)}
               </button>
             </div>
           </div>
@@ -1091,7 +1109,7 @@ export default function CalculatorWizard() {
         <div className="p-4 rounded-lg bg-emerald-50 border border-emerald-200">
           <div className="text-sm font-medium text-emerald-900">{t.calcManualSummary}</div>
           <div className="mt-2 text-sm text-emerald-900">
-            Rekomendacja i wynik pojawią się na końcu — na podstawie urządzeń, EV i ogrzewania.
+            {dx("Rekomendacja i wynik pojawią się na końcu — na podstawie urządzeń, EV i ogrzewania.", "Empfehlung und Ergebnis erscheinen am Ende — auf Basis von Geräten, E-Auto und Heizung.", "The recommendation and result appear at the end — based on devices, EV and heating.", language)}
           </div>
         </div>
       </div>
@@ -1149,7 +1167,7 @@ export default function CalculatorWizard() {
   const stepRoof = (
     <StepShell
       title={t.calcRoofTitle}
-      subtitle="Bez azymutów — tylko realistyczna ocena warunków."
+      subtitle={dx("Bez azymutów — tylko realistyczna ocena warunków.", "Ohne Azimutwinkel — nur eine realistische Einschätzung der Bedingungen.", "No azimuths — just a realistic assessment of conditions.", language)}
       step={uiStepIndex()}
       total={totalWithManual}
       onBack={goBack}
@@ -1164,7 +1182,7 @@ export default function CalculatorWizard() {
         </Select>
       </Field>
 
-      <Field label="Powierzchnia dachu (m²) — jeśli znasz">
+      <Field label={dx("Powierzchnia dachu (m²) — jeśli znasz", "Dachfläche (m²) — falls bekannt", "Roof area (m²) — if known", language)}>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           <Input
             type="number"
@@ -1184,7 +1202,7 @@ export default function CalculatorWizard() {
           >
             {data.roofAreaM2 === "nie_wiem" ? t.calcDontKnowEnabled : t.calcDontKnow}
           </button>
-          <div className="text-xs text-slate-500 self-center">Jeśli nie wiesz — dobierzemy po rachunkach.</div>
+          <div className="text-xs text-slate-500 self-center">{dx("Jeśli nie wiesz — dobierzemy po rachunkach.", "Wenn Sie es nicht wissen — wir legen die Anlage anhand Ihrer Rechnungen aus.", "If you don't know — we'll size it from your bills.", language)}</div>
         </div>
       </Field>
 
@@ -1210,8 +1228,8 @@ export default function CalculatorWizard() {
     >
       <Field label={t.calcBatteryChoice}>
         <Select value={data.batteryMode} onChange={(e: any) => patch({ batteryMode: e.target.value })}>
-          <option value="auto">Tak — system dobierze optymalnie (rekomendowane)</option>
-          <option value="manual">Tak — wybieram sam</option>
+          <option value="auto">{dx("Tak — system dobierze optymalnie (rekomendowane)", "Ja — das System wählt optimal (empfohlen)", "Yes — the system picks the optimum (recommended)", language)}</option>
+          <option value="manual">{dx("Tak — wybieram sam", "Ja — ich wähle selbst", "Yes — I choose myself", language)}</option>
           <option value="none">{t.calcBatteryNone}</option>
         </Select>
       </Field>
@@ -1230,14 +1248,14 @@ export default function CalculatorWizard() {
       ) : null}
 
       <div className="p-4 rounded-lg border border-slate-200 bg-slate-50 text-slate-700">
-        W praktyce magazyn zwiększa autokonsumpcję i stabilizuje rachunki — szczególnie z EV i ogrzewaniem na prąd.
+        {dx("W praktyce magazyn zwiększa autokonsumpcję i stabilizuje rachunki — szczególnie z EV i ogrzewaniem na prąd.", "In der Praxis erhöht ein Speicher den Eigenverbrauch und stabilisiert die Stromkosten — besonders mit E-Auto und elektrischer Heizung.", "In practice, storage increases self-consumption and stabilises bills — especially with an EV and electric heating.", language)}
       </div>
     </StepShell>
   );
 
   const stepHeating = (
     <StepShell
-      title="Ogrzewanie — modernizacja (opcjonalnie)"
+      title={dx("Ogrzewanie — modernizacja (opcjonalnie)", "Heizung — Modernisierung (optional)", "Heating — upgrade (optional)", language)}
       subtitle={t.calcHeatingSubtitle}
       step={uiStepIndex()}
       total={totalWithManual}
@@ -1260,9 +1278,9 @@ export default function CalculatorWizard() {
               value={data.targetHeating}
               onChange={(e: any) => patch({ targetHeating: e.target.value as HeatingUpgrade })}
             >
-              <option value="air_to_water">Pompa ciepła powietrze–woda (p/w)</option>
-              <option value="air_to_air_gas_backup">Powietrze–powietrze (p/p) + gaz jako rezerwa</option>
-              <option value="unknown">Nie wiem — dobierzcie</option>
+              <option value="air_to_water">{dx("Pompa ciepła powietrze–woda (p/w)", "Luft-Wasser-Wärmepumpe (L/W)", "Air-to-water heat pump (A/W)", language)}</option>
+              <option value="air_to_air_gas_backup">{dx("Powietrze–powietrze (p/p) + gaz jako rezerwa", "Luft-Luft (L/L) + Gas als Reserve", "Air-to-air (A/A) + gas as backup", language)}</option>
+              <option value="unknown">{dx("Nie wiem — dobierzcie", "Weiß nicht — bitte auswählen", "Don't know — please choose for me", language)}</option>
               <option value="none">{t.calcHeatingNoChange}</option>
             </Select>
           </Field>
@@ -1311,7 +1329,7 @@ export default function CalculatorWizard() {
           </div>
 
           <div className="p-4 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-900">
-            Tip: Najbardziej „komfortowy” wariant to p/w, a „najtańszy start” to p/p + gaz jako rezerwa.
+            {dx("Tip: Najbardziej „komfortowy” wariant to p/w, a „najtańszy start” to p/p + gaz jako rezerwa.", "Tipp: Die „komfortabelste“ Variante ist L/W, der „günstigste Einstieg“ L/L + Gas als Reserve.", "Tip: The most “comfortable” option is A/W, the “cheapest start” is A/A + gas as backup.", language)}
           </div>
         </>
       ) : (
@@ -1403,11 +1421,13 @@ export default function CalculatorWizard() {
               <div className="font-semibold">{fmtNetto(computed.capexPLN, language)}</div>
             </div>
 
+            {/* solimax.de: польські дотації приховані (BEG/KfW у калькуляторі ще не змодельовані). */}
+            {!IS_DE && (<>
             <Toggle
               checked={data.includeDotacje}
               onChange={(v) => patch({ includeDotacje: v })}
               label={t.calcIncludeDotations}
-              hint="Bez obietnic — tylko limity programów."
+              hint={dx("Bez obietnic — tylko limity programów.", "Ohne Versprechen — nur Programmgrenzen.", "No promises — programme limits only.", language)}
             />
 
             {data.includeDotacje ? (
@@ -1432,6 +1452,7 @@ export default function CalculatorWizard() {
               <div className="text-slate-600">{t.calcEstimatedDotation}</div>
               <div className="font-semibold text-emerald-700">{fmtPLN(computed.dotacjaPLN, language)}</div>
             </div>
+            </>)}
 
             <div className="flex items-center justify-between">
               <div className="text-slate-600">{t.calcAmountToFinance}</div>
@@ -1575,11 +1596,11 @@ export default function CalculatorWizard() {
             disabled={!(data.leadConsent && data.leadPhone.trim())}
             onClick={async () => {
               const webhookUrl = (cfg as any)?.lead?.webhookUrl || "";
-              const companyEmail = (cfg as any)?.lead?.companyEmail || "info@solimax.energy";
+              const companyEmail = IS_DE ? CONTACT_EMAIL : (cfg as any)?.lead?.companyEmail || "info@solimax.energy";
 
               // ЕТАП 3: Structured Lead payload
               const payload = {
-                source: "solimax_pl_calculator_v1",
+                source: IS_DE ? "solimax_de_calculator_v1" : "solimax_pl_calculator_v1",
                 
                 // Top-level contact info
                 name: data.leadName,
@@ -1642,7 +1663,7 @@ export default function CalculatorWizard() {
                 t.calcHeatingModernization;
               const installLabelText = computed.withInstall ? t.calcWithInstall : t.calcWithoutInstall;
               
-              const subject = encodeURIComponent("Zapytanie - Solimax PL (kalkulator)");
+              const subject = encodeURIComponent(dx("Zapytanie - Solimax PL (kalkulator)", "Anfrage - Solimax DE (Rechner)", "Enquiry - Solimax DE (calculator)", language));
               const body = encodeURIComponent(
                 [
                   `${t.calcNameLabel}: ${data.leadName}`,
@@ -1658,7 +1679,7 @@ export default function CalculatorWizard() {
                   `${t.calcInstallOption}: ${installLabelText}`,
                   ``,
                   `${t.calcGrossPrice}: ${fmtNetto(computed.capexPLN, language)}`,
-                  `${t.calcEstimatedDotation}: ${fmtPLN(computed.dotacjaPLN, language)}`,
+                  IS_DE ? "" : `${t.calcEstimatedDotation}: ${fmtPLN(computed.dotacjaPLN, language)}`,
                   `${t.calcBefore}: ${fmtPLN(computed.monthlyBeforePLN, language)}`,
                   `${t.calcTotalAfter}: ${fmtPLN(computed.monthlyTotalAfterPLN, language)}`,
                   ``,

@@ -5,6 +5,7 @@ import { useCart } from "../lib/CartContext";
 import { apiUrl, normalizePackageAssets } from "../lib/api";
 import ProductCard from "../components/ProductCard";
 import { useLanguage } from "../lib/LanguageContext";
+import { asset } from "../lib/site";
 
 interface SpecRow {
   key: string;
@@ -63,11 +64,11 @@ export default function Anker() {
             loop
             playsInline
             preload="metadata"
-            poster="/pl/hero-anker-poster.webp"
+            poster={asset("hero-anker-poster.webp")}
             className="absolute inset-0 w-full h-full object-cover"
           >
-            <source src="/pl/hero-anker-1080.mp4" type="video/mp4" media="(min-width: 768px)" />
-            <source src="/pl/hero-anker-720.mp4" type="video/mp4" />
+            <source src={asset("hero-anker-1080.mp4")} type="video/mp4" media="(min-width: 768px)" />
+            <source src={asset("hero-anker-720.mp4")} type="video/mp4" />
           </video>
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent" />

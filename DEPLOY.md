@@ -78,3 +78,31 @@ curl -sI https://solimax.pl/pl/uploads/  # аліас має працювати,
   картинок перехопить його й віддасть SPA-фолбек замість файлу.
 - `index.html` не кешувати (`no-cache`), інакше клієнти застрягнуть на старих
   іменах чанків.
+
+## solimax.de (німецька збірка) — ЩЕ НЕ ВИКЛАДЕНО
+
+Той самий код, варіант обирається змінною `VITE_SITE` (див. `src/lib/site.ts`):
+
+```bash
+npm run build      # solimax.pl -> dist/     (base /pl/, API /pl-api) — без змін
+npm run build:de   # solimax.de -> dist-de/  (base /de/, API /de-api)
+# у docker (Vite 7 потребує Node 20):
+docker run --rm -v $PWD:/app -w /app node:20-alpine sh -c 'npm ci && npm run build:de'
+```
+
+Що відрізняє DE-збірку: мова de (+ en), ціни в EUR за **тестовим** курсом 4.25
+(`src/lib/money.ts`), реквізити Solimax UG, сторінки /impressum, /datenschutz,
+/agb, /widerrufsbelehrung, /vertrag-widerrufen, без адмінки, без Google Fonts
+і без вбудованої Google-карти. Тексти правових сторінок — `src/content/de/*.md`
+(копії затверджених чернеток з `yadro-core/docs/sajt-de/`).
+
+Що потрібно на сервері перед викладкою (не зроблено):
+
+* nginx `server_name solimax.de`: SPA у `/var/www/solimax.de/de/` з фолбеком
+  на `/de/index.html`; редирект `/` -> `/de/`.
+* `location /de-api/` -> той самий бекенд, що й `/pl-api/` (127.0.0.1:4010),
+  з переписуванням `/de-api/` -> `/api/`. Через нього ж ходить консультант
+  (`/de-api/consultant/ask`).
+* `/de/uploads/` -> аліас на каталог завантажень PL (`/var/www/solimax.pl/pl/uploads/`),
+  бо шляхи картинок у базі записані як `/pl/...` і на DE переписуються на `/de/...`.
+* Крок «старі чанки» (`cp -an`) — так само, як для PL.

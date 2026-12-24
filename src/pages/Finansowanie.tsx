@@ -2,9 +2,16 @@
 import { Link } from "react-router-dom";
 import LeadFormSection from "../components/LeadFormSection";
 import { useLanguage } from "../lib/LanguageContext";
+import { asset, IS_DE } from "../lib/site";
+import { localizePriceText } from "../lib/money";
 
 export default function Finansowanie() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  // solimax.de: суми прикладів — у EUR (ТЕСТОВИЙ курс); «ваша вартість» після
+  // польських дотацій не переноситься — німецька сума залежить від BEG-квоти.
+  const money = (pl: string) => localizePriceText(pl, language);
+  const afterSubsidy = (pl: string) =>
+    IS_DE ? (language === "en" ? "depends on the funding rate" : "abhängig von der Förderquote") : pl;
 
   return (
     <div className="space-y-16 md:space-y-24">
@@ -12,7 +19,7 @@ export default function Finansowanie() {
         <div className="absolute inset-0">
           <picture>
             <img loading="lazy" decoding="async"
-              src="/pl/hero-finansowanie.webp"
+              src={asset("hero-finansowanie.webp")}
               alt={t.finansowanieHeroAlt}
               className="w-full h-full object-cover"
             />
@@ -56,7 +63,7 @@ export default function Finansowanie() {
               <p className="text-slate-600 leading-relaxed">{t.finansowanieHowNote}</p>
             </div>
             <div className="md:col-span-5">
-              <img loading="lazy" decoding="async" src="/pl/finansowanie-1.webp" alt={t.finansowanieAnalysisAlt} className="h-56 md:h-72 w-full rounded-2xl object-cover shadow-sm" />
+              <img loading="lazy" decoding="async" src={asset("finansowanie-1.webp")} alt={t.finansowanieAnalysisAlt} className="h-56 md:h-72 w-full rounded-2xl object-cover shadow-sm" />
             </div>
           </div>
         </section>
@@ -80,7 +87,7 @@ export default function Finansowanie() {
                 {t.finansowanieProgramBessText}
               </p>
               <p className="text-xs text-slate-400 mb-2">{t.finansowanieProgramBessNote}</p>
-              <a href="https://przydomowemagazyny.gov.pl" target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline font-medium">
+              <a href={IS_DE ? "https://www.kfw.de" : "https://przydomowemagazyny.gov.pl"} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline font-medium">
                 {t.finansowanieProgramBessLink}
               </a>
             </div>
@@ -99,7 +106,7 @@ export default function Finansowanie() {
               <p className="text-sm text-slate-600 leading-relaxed mb-3">
                 {t.finansowanieProgramCzysteText}
               </p>
-              <a href="https://czystepowietrze.gov.pl" target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline font-medium">
+              <a href={IS_DE ? "https://www.kfw.de" : "https://czystepowietrze.gov.pl"} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline font-medium">
                 {t.finansowanieProgramCzysteLink}
               </a>
             </div>
@@ -118,7 +125,7 @@ export default function Finansowanie() {
               <p className="text-sm text-slate-600 leading-relaxed mb-3">
                 {t.finansowanieProgramMojeText}
               </p>
-              <a href="https://mojecieplo.gov.pl" target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline font-medium">
+              <a href={IS_DE ? "https://www.bundesnetzagentur.de" : "https://mojecieplo.gov.pl"} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline font-medium">
                 {t.finansowanieProgramMojeLink}
               </a>
             </div>
@@ -137,7 +144,7 @@ export default function Finansowanie() {
               <p className="text-sm text-slate-600 leading-relaxed mb-3">
                 {t.finansowanieProgramUlgaText}
               </p>
-              <a href="https://www.gov.pl/web/kas/ulga-termomodernizacyjna" target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline font-medium">
+              <a href={IS_DE ? "https://www.gesetze-im-internet.de/ustg_1980/__12.html" : "https://www.gov.pl/web/kas/ulga-termomodernizacyjna"} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline font-medium">
                 {t.finansowanieProgramUlgaLink}
               </a>
             </div>
@@ -170,7 +177,7 @@ export default function Finansowanie() {
                 <p className="text-sm text-slate-600 leading-relaxed mb-3">
                   {t.finansowanieBusinessBgkText}
                 </p>
-                <a href="https://www.bgk.pl/programy-i-fundusze/programy/kredyt-ekologiczny/" target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline font-medium">
+                <a href={IS_DE ? "https://www.kfw.de" : "https://www.bgk.pl/programy-i-fundusze/programy/kredyt-ekologiczny/"} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline font-medium">
                   {t.finansowanieBusinessBgkLink}
                 </a>
               </div>
@@ -180,7 +187,7 @@ export default function Finansowanie() {
                 <p className="text-sm text-slate-600 leading-relaxed mb-3">
                   {t.finansowanieBusinessEuText}
                 </p>
-                <a href="https://www.funduszeeuropejskie.gov.pl" target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline font-medium">
+                <a href={IS_DE ? "https://www.foerderdatenbank.de" : "https://www.funduszeeuropejskie.gov.pl"} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline font-medium">
                   {t.finansowanieBusinessEuLink}
                 </a>
               </div>
@@ -209,11 +216,11 @@ export default function Finansowanie() {
                 <div className="space-y-2 text-sm mb-4">
                   <div className="flex justify-between text-slate-600">
                     <span>{t.finansowanieExampleSystemCost}</span>
-                    <span className="font-medium">PLN 45,000</span>
+                    <span className="font-medium">{money("PLN 45,000")}</span>
                   </div>
                   <div className="border-t border-slate-100 pt-2 flex justify-between">
                     <span className="font-semibold text-slate-900">{t.finansowanieExampleYourCost}</span>
-                    <span className="font-bold text-slate-900 text-lg">PLN 45,000</span>
+                    <span className="font-bold text-slate-900 text-lg">{money("PLN 45,000")}</span>
                   </div>
                 </div>
                 <p className="text-xs text-slate-400">{t.finansowanieExamplePvNote}</p>
@@ -225,15 +232,15 @@ export default function Finansowanie() {
                 <div className="space-y-2 text-sm mb-4">
                   <div className="flex justify-between text-slate-600">
                     <span>{t.finansowanieExampleSystemCost}</span>
-                    <span className="font-medium">PLN 120,000</span>
+                    <span className="font-medium">{money("PLN 120,000")}</span>
                   </div>
                   <div className="flex justify-between text-slate-600">
                     <span>{t.finansowanieExampleCzysteSubsidy}</span>
-                    <span className="font-medium text-green-700">- do 35 200 zł</span>
+                    <span className="font-medium text-green-700">{IS_DE ? t.finansowanieExampleCzysteHpAmount : "- do 35 200 zł"}</span>
                   </div>
                   <div className="border-t border-slate-100 pt-2 flex justify-between">
                     <span className="font-semibold text-slate-900">{t.finansowanieExampleYourCost}</span>
-                    <span className="font-bold text-slate-900 text-lg">od PLN 84,800</span>
+                    <span className="font-bold text-slate-900 text-lg">{afterSubsidy("od PLN 84,800")}</span>
                   </div>
                 </div>
                 <p className="text-xs text-slate-400">{t.finansowanieExampleHeatPumpNote}</p>
@@ -245,7 +252,7 @@ export default function Finansowanie() {
                 <div className="space-y-2 text-sm mb-4">
                   <div className="flex justify-between text-slate-600">
                     <span>{t.finansowanieExampleSystemCost}</span>
-                    <span className="font-medium">PLN ~165,000</span>
+                    <span className="font-medium">{money("PLN ~165,000")}</span>
                   </div>
                   <div className="flex justify-between text-slate-600">
                     <span>{t.finansowanieExampleCzysteHp}</span>
@@ -257,7 +264,7 @@ export default function Finansowanie() {
                   </div>
                   <div className="border-t border-slate-100 pt-2 flex justify-between">
                     <span className="font-semibold text-slate-900">{t.finansowanieExampleYourCost}</span>
-                    <span className="font-bold text-slate-900 text-lg">PLN ~117,800</span>
+                    <span className="font-bold text-slate-900 text-lg">{afterSubsidy("PLN ~117,800")}</span>
                   </div>
                 </div>
                 <p className="text-xs text-slate-400">{t.finansowanieExampleComplexNote}</p>
@@ -299,7 +306,7 @@ export default function Finansowanie() {
             </p>
           </div>
           <div className="md:col-span-5">
-            <img loading="lazy" decoding="async" src="/pl/finansowanie-2.webp" alt={t.finansowanieContextAlt} className="aspect-[3/4] w-full rounded-2xl object-cover shadow-sm" />
+            <img loading="lazy" decoding="async" src={asset("finansowanie-2.webp")} alt={t.finansowanieContextAlt} className="aspect-[3/4] w-full rounded-2xl object-cover shadow-sm" />
           </div>
         </section>
 

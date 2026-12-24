@@ -1,4 +1,11 @@
-﻿export type SupportedLanguage = "pl" | "en";
+﻿import { IS_DE } from "./site";
+import { de } from "./i18n.de";
+import { enDeOverrides } from "./i18n.en-de";
+
+// "de" — повна мова лише на solimax.de (VITE_SITE=de). На solimax.pl
+// normalizeLanguage() ніколи не повертає "de", і там німецька, як і раніше,
+// іде через legacy-словник.
+export type SupportedLanguage = "pl" | "en" | "de";
 export type LegacyLanguage = "ua" | "de";
 export type Language = SupportedLanguage | LegacyLanguage;
 
@@ -2174,18 +2181,25 @@ type TranslationMap = Record<
   string
 > & Record<string, string>;
 
-export const supportedLanguages = ["pl", "en"] as const;
+export const supportedLanguages: readonly SupportedLanguage[] = IS_DE ? ["de", "en"] : ["pl", "en"];
 
 export const normalizeLanguage = (lang: string | null | undefined): SupportedLanguage => {
   const normalized = (lang || "").toLowerCase();
   if (normalized.startsWith("en")) return "en";
-  return "pl";
+  return IS_DE ? "de" : "pl";
 };
 
-export const getTranslations = (lang: string | null | undefined): TranslationMap => ({
-  ...translations.pl,
-  ...translations[normalizeLanguage(lang)],
-} as TranslationMap);
+export const getTranslations = (lang: string | null | undefined): TranslationMap => {
+  if (IS_DE) {
+    return (normalizeLanguage(lang) === "en"
+      ? { ...de, ...translations.en, ...enDeOverrides }
+      : de) as TranslationMap;
+  }
+  return {
+    ...translations.pl,
+    ...translations[normalizeLanguage(lang) as "pl" | "en"],
+  } as TranslationMap;
+};
 
 /**
  * Підвантажує ua/de окремим чанком. Викликається лише тоді, коли мову
@@ -2195,6 +2209,8 @@ export const getTranslations = (lang: string | null | undefined): TranslationMap
 export const loadLegacyTranslations = async (
   lang: string | null | undefined,
 ): Promise<TranslationMap | null> => {
+  // На solimax.de німецька — повноцінна мова, legacy-словник не потрібен.
+  if (IS_DE) return null;
   const normalized = (lang || "").toLowerCase();
   const key = normalized.startsWith("ua") || normalized.startsWith("uk")
     ? "ua"

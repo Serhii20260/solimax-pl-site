@@ -7,12 +7,13 @@ import Footer from "../components/Footer";
 import CookieBanner from "../components/CookieBanner";
 import ConsultantWidget from "../components/ConsultantWidget";
 import { useLanguage } from "../lib/LanguageContext";
+import { CONTACT_PHONE } from "../lib/site";
 
 type MainLayoutProps = {
   children?: React.ReactNode;
 };
 
-const CONTACT_PHONE_TEL = "+48732071337";
+const CONTACT_PHONE_TEL = CONTACT_PHONE.tel;
 
 export default function MainLayout({ children }: MainLayoutProps) {
   const { t } = useLanguage();

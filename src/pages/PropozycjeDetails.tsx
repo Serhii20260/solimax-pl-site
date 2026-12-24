@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { apiUrl, normalizePackageAssets } from '../lib/api';
 import { useLanguage } from '../lib/LanguageContext';
+import { IS_DE } from '../lib/site';
 
 interface Spec {
   key: string;
@@ -54,8 +55,8 @@ const BRAND_LINKS: Array<{ match: string; name: string; url: string }> = [
   { match: 'pylontech', name: 'Pylontech', url: 'https://www.pylontech.com.cn' },
   { match: 'anker', name: 'Anker SOLIX', url: 'https://www.anker.com' },
   { match: 'sigenergy', name: 'Sigenergy', url: 'https://www.sigenergy.com' },
-  { match: 'daikin', name: 'Daikin', url: 'https://www.daikin.pl' },
-  { match: 'vaillant', name: 'Vaillant', url: 'https://www.vaillant.pl' },
+  { match: 'daikin', name: 'Daikin', url: IS_DE ? 'https://www.daikin.de' : 'https://www.daikin.pl' },
+  { match: 'vaillant', name: 'Vaillant', url: IS_DE ? 'https://www.vaillant.de' : 'https://www.vaillant.pl' },
   { match: 'k2', name: 'K2 Systems', url: 'https://k2-systems.com' },
 ];
 

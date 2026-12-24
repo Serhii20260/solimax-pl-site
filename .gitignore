@@ -3,6 +3,7 @@ node_modules/
 
 # збірка
 dist/
+dist-de/
 dist-ssr/
 
 # змінні середовища

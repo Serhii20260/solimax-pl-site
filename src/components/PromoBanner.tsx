@@ -35,6 +35,15 @@ const promoBannerCopy = {
       carport: 'Carport',
     },
   },
+  de: {
+    categoryLabels: {
+      home: 'Für Zuhause',
+      business: 'Für Unternehmen',
+      heatpumps: 'Wärmepumpen',
+      heating: 'Wärmepumpen',
+      carport: 'Carport',
+    },
+  },
 } as const;
 
 export default function PromoBanner({

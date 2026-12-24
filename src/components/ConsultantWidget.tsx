@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "../lib/LanguageContext";
+import { API_BASE_PROD, IS_DE } from "../lib/site";
 
 type ChatMessage = {
   id: string;
@@ -93,7 +94,10 @@ export default function ConsultantWidget({ open, onClose }: ConsultantWidgetProp
       const devBaseUrl = "http://127.0.0.1:4000";
       const configuredBaseUrl = import.meta.env.VITE_API_BASE?.trim();
       const baseUrl = import.meta.env.DEV ? devBaseUrl : configuredBaseUrl;
-      const endpoint = baseUrl ? `${baseUrl}/api/consultant/ask` : "/api/consultant/ask";
+      // solimax.de ходить через свій префікс /de-api (nginx -> той самий бекенд).
+      const endpoint = baseUrl
+        ? `${baseUrl}/api/consultant/ask`
+        : IS_DE ? `${API_BASE_PROD}/consultant/ask` : "/api/consultant/ask";
       const history = messages
         .filter((item) => !item.loading)
         .slice(-12)

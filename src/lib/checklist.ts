@@ -1,3 +1,5 @@
+import { IS_DE } from "./site";
+
 export function installationChecklistPL() {
   return [
     "BUDYNEK / DACH",
@@ -30,6 +32,39 @@ export function installationChecklistPL() {
   ].join("\n");
 }
 
+/** solimax.de: та сама анкета німецькою, без польських операторів мережі. */
+export function installationChecklistDE() {
+  return [
+    "GEBÄUDE / DACH",
+    "- Dachform (Schrägdach/Flachdach) und Eindeckung (Ziegel/Blech/Bitumen)",
+    "- Anzahl der Geschosse, Zugang zum Dach (Leiter/Hubbühne)",
+    "- Fotos von Dach und Fassade (optional, aber sehr hilfreich)",
+    "",
+    "INSTALLATION / LEITUNGSWEGE",
+    "- Geplanter Standort des Wechselrichters (Garage/Heizungsraum/Technikraum)",
+    "- Entfernung zum Zählerschrank / Verteiler (geschätzt)",
+    "- Platz für den Batteriespeicher (Wand/Boden)",
+    "",
+    "ELEKTRIK",
+    "- Art des Hausanschlusses (1-phasig/3-phasig), Anschlussleistung (falls bekannt)",
+    "- Absicherung im Zählerschrank (falls bekannt), Platz für zusätzliche Geräte",
+    "- Erdung / Blitzschutz (falls vorhanden)",
+    "",
+    "ZÄHLER / NETZBETREIBER",
+    "- Netzbetreiber (Name)",
+    "- Ist ein Zweirichtungszähler vorhanden? (ja/nein)",
+    "",
+    "ZUSÄTZE",
+    "- E-Auto/Wallbox: Leistung und Montageort (falls zutreffend)",
+    "- Heizung (bei Modernisierung): Fußbodenheizung/Heizkörper/gemischt",
+    "",
+    "KONTAKT",
+    "- Vor- und Nachname, Telefon, E-Mail",
+    "",
+    "Hinweis: Diese Liste dient der ersten Kostenschätzung. Verbindliche Festlegungen erfolgen nach Besichtigung vor Ort bzw. anhand der Unterlagen."
+  ].join("\n");
+}
+
 export function checklistAsTextBlock() {
-  return installationChecklistPL();
+  return IS_DE ? installationChecklistDE() : installationChecklistPL();
 }

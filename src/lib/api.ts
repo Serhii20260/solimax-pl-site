@@ -1,9 +1,11 @@
 // src/lib/api.ts
 // API client for packages
+import { API_BASE_PROD, BASE_URL, IS_DE } from './site';
+import { amountForSite, localizePriceText } from './money';
 
 const API_BASE =
   import.meta.env.VITE_API_URL ||
-  (import.meta.env.DEV ? 'http://127.0.0.1:4001/api' : '/pl-api');
+  (import.meta.env.DEV ? 'http://127.0.0.1:4001/api' : API_BASE_PROD);
 
 export const apiUrl = (path: string) => `${API_BASE}${path}`;
 
@@ -24,15 +26,25 @@ export const normalizeAssetUrl = (url: string): string => {
   if (!url) return url;
   const m = url.match(/^https?:\/\/(?:www\.)?solimax\.(?:xyz|pl)(\/.*)$/i);
   const relative = m ? m[1] : url;
-  return relative.startsWith('/pl/') && !relative.startsWith('/pl/uploads/')
+  const normalized = relative.startsWith('/pl/') && !relative.startsWith('/pl/uploads/')
     ? relative.replace(/\.(png|jpe?g)$/i, '.webp')
     : relative;
+  // База зберігає шляхи під /pl/. На solimax.de ті самі файли лежать під /de/
+  // (статика — у dist; /de/uploads/ nginx має віддавати з каталогу PL-завантажень).
+  return IS_DE && normalized.startsWith('/pl/') ? BASE_URL + normalized.slice(4) : normalized;
 };
 
 /** Те саме для одного пакета: imageUrl + галерея images (рядок JSON або масив). */
 export const normalizePackageAssets = <T extends { imageUrl?: string | null; images?: unknown }>(pkg: T): T => {
   if (!pkg) return pkg;
   const out: T = { ...pkg };
+  if (IS_DE) {
+    // solimax.de: ціни з API приходять у PLN — перераховуємо в EUR (ТЕСТОВИЙ курс, див. money.ts).
+    const priced = out as T & { priceLabel?: string | null; priceNetto?: number | null; price?: number | string | null };
+    if (typeof priced.priceLabel === 'string') priced.priceLabel = localizePriceText(priced.priceLabel);
+    if (priced.priceNetto != null) priced.priceNetto = amountForSite(priced.priceNetto);
+    if (priced.price != null) priced.price = amountForSite(priced.price);
+  }
   if (typeof out.imageUrl === 'string') {
     out.imageUrl = normalizeAssetUrl(out.imageUrl) as T['imageUrl'];
   }

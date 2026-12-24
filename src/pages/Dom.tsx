@@ -5,6 +5,8 @@ import LeadFormSection from "../components/LeadFormSection";
 import PromoBanner from "../components/PromoBanner";
 import { useLanguage } from "../lib/LanguageContext";
 import { COMBOS } from '../lib/prices.generated';
+import { localizePriceText } from '../lib/money';
+import { asset } from "../lib/site";
 
 export default function Dom() {
   const { t, language } = useLanguage();
@@ -36,19 +38,19 @@ export default function Dom() {
     {
       name: t.domConfigStandardName,
       desc: t.domConfigStandardDesc,
-      price: COMBOS['dom-standard'][language === 'en' ? 'en' : 'pl'],
+      price: localizePriceText(COMBOS['dom-standard'][language === 'en' ? 'en' : 'pl'], language),
       link: "/propozycje",
     },
     {
       name: t.domConfigPremiumName,
       desc: t.domConfigPremiumDesc,
-      price: COMBOS['dom-premium'][language === 'en' ? 'en' : 'pl'],
+      price: localizePriceText(COMBOS['dom-premium'][language === 'en' ? 'en' : 'pl'], language),
       link: "/propozycje",
     },
     {
       name: t.domConfigHeatPumpName,
       desc: t.domConfigHeatPumpDesc,
-      price: COMBOS['dom-heatpump'][language === 'en' ? 'en' : 'pl'],
+      price: localizePriceText(COMBOS['dom-heatpump'][language === 'en' ? 'en' : 'pl'], language),
       link: "/propozycje",
     },
   ];
@@ -63,10 +65,10 @@ export default function Dom() {
             loop
             playsInline
             preload="metadata"
-            poster="/pl/hero-dom-poster.webp"
+            poster={asset("hero-dom-poster.webp")}
             className="absolute inset-0 w-full h-full object-cover"
           >
-            <source src="/pl/hero-dom-720.mp4" type="video/mp4" />
+            <source src={asset("hero-dom-720.mp4")} type="video/mp4" />
           </video>
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent" />
@@ -111,7 +113,7 @@ export default function Dom() {
           <div className="grid gap-8 md:grid-cols-2 md:items-center">
             <div className="relative">
               <img loading="lazy" decoding="async" 
-                src="/pl/benefits-dom.webp"
+                src={asset("benefits-dom.webp")}
                 alt={t.domBenefitsAlt}
                 style={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover', borderRadius: '8px' }}
               />
@@ -173,7 +175,7 @@ export default function Dom() {
 
             <div className="flex items-center justify-center">
               <img loading="lazy" decoding="async" 
-                src="/pl/steps-dom.webp"
+                src={asset("steps-dom.webp")}
                 alt={t.domProcessAlt}
                 className="w-full rounded-2xl"
                 style={{ aspectRatio: '4/3', objectFit: 'cover' }}
@@ -265,7 +267,7 @@ export default function Dom() {
 
             <div className="flex">
               <img loading="lazy" decoding="async" 
-                src="/pl/aesthetics-dom.webp"
+                src={asset("aesthetics-dom.webp")}
                 alt={t.domAestheticsAlt}
                 className="w-full rounded-2xl object-contain"
               width={1200} height={900} />
@@ -298,7 +300,7 @@ export default function Dom() {
 
             <div>
               <img loading="lazy" decoding="async" 
-                src="/pl/sustainability-dom.webp"
+                src={asset("sustainability-dom.webp")}
                 alt={t.domSustainabilityAlt}
                 className="w-full rounded-xl object-contain"
                 style={{ aspectRatio: '4/3' }}

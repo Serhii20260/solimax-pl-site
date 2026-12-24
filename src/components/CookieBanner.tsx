@@ -2,6 +2,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../lib/LanguageContext";
+import { IS_DE } from "../lib/site";
+
+// «Cookie-Einstellungen» у футері solimax.de знову відкриває банер.
+const COOKIE_SETTINGS_EVENT = "solimax:cookie-settings";
+// eslint-disable-next-line react-refresh/only-export-components
+export const openCookieSettings = () => window.dispatchEvent(new Event(COOKIE_SETTINGS_EVENT));
 
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false);
@@ -10,6 +16,9 @@ export default function CookieBanner() {
   useEffect(() => {
     const consent = localStorage.getItem("cookie-consent");
     if (!consent) setVisible(true);
+    const reopen = () => setVisible(true);
+    window.addEventListener(COOKIE_SETTINGS_EVENT, reopen);
+    return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, reopen);
   }, []);
 
   if (!visible) return null;
@@ -32,7 +41,7 @@ export default function CookieBanner() {
             <h2 className="text-base font-semibold text-slate-900">{t.cookieBannerTitle}</h2>
             <p className="leading-relaxed">
               {t.cookieBannerTextBeforePrivacy}{" "}
-              <Link to="/polityka-konfidentsiinosti" className="font-medium text-yellow-700 underline underline-offset-2 hover:text-yellow-600">
+              <Link to={IS_DE ? "/datenschutz" : "/polityka-konfidentsiinosti"} className="font-medium text-yellow-700 underline underline-offset-2 hover:text-yellow-600">
                 {t.cookieBannerPrivacyLink}
               </Link>{" "}
               {t.cookieBannerTextBetweenLinks}{" "}

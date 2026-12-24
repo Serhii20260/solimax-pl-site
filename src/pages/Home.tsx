@@ -2,6 +2,7 @@ import LeadFormSection from "../components/LeadFormSection";
 import PromoBanner from "../components/PromoBanner";
 import { useLanguage } from "../lib/LanguageContext";
 import { Link } from "react-router-dom";
+import { asset } from "../lib/site";
 
 const brands = [
   "AIKO", "Trina Solar", "JA Solar", "Deye", "Sungrow",
@@ -9,16 +10,16 @@ const brands = [
 ];
 
 const brandLogos: Record<string, string> = {
-  "AIKO": "/pl/logo-aiko.webp",
-  "Trina Solar": "/pl/logo-trina.webp",
-  "JA Solar": "/pl/logo-jasolar.webp",
-  "Deye": "/pl/logo-deye.webp",
-  "Sungrow": "/pl/logo-sungrow.webp",
-  "Pylontech": "/pl/logo-pylontech.webp",
-  "Sigenergy": "/pl/logo-sigenergy.webp",
-  "Anker SOLIX": "/pl/logo-anker.webp",
-  "Daikin": "/pl/logo-daikin.webp",
-  "Vaillant": "/pl/logo-vaillant.webp",
+  "AIKO": asset("logo-aiko.webp"),
+  "Trina Solar": asset("logo-trina.webp"),
+  "JA Solar": asset("logo-jasolar.webp"),
+  "Deye": asset("logo-deye.webp"),
+  "Sungrow": asset("logo-sungrow.webp"),
+  "Pylontech": asset("logo-pylontech.webp"),
+  "Sigenergy": asset("logo-sigenergy.webp"),
+  "Anker SOLIX": asset("logo-anker.webp"),
+  "Daikin": asset("logo-daikin.webp"),
+  "Vaillant": asset("logo-vaillant.webp"),
 };
 
 const darkBgBrands = new Set(["AIKO", "Trina Solar", "Pylontech", "Sigenergy"]);
@@ -69,10 +70,10 @@ export default function Home() {
             loop
             playsInline
             preload="metadata"
-            poster="/pl/hero-poster.webp"
+            poster={asset("hero-poster.webp")}
             className="absolute inset-0 h-full w-full object-cover"
           >
-            <source src="/pl/hero-720.mp4" type="video/mp4" />
+            <source src={asset("hero-720.mp4")} type="video/mp4" />
           </video>
         </div>
         
@@ -128,7 +129,7 @@ export default function Home() {
           <div className="grid gap-8 md:grid-cols-2 md:items-center">
             <div className="relative">
               <img loading="lazy" decoding="async" 
-                src="/pl/home-solutions.webp" 
+                src={asset("home-solutions.webp")} 
                 alt={t.homeSolutionsAlt}
                 className="rounded-2xl w-full"
               />
@@ -153,7 +154,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
           <div className="grid gap-6 md:grid-cols-2">
             <div className="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
-              <img loading="lazy" decoding="async" src="/pl/home-private.webp" alt={t.homePrivateAlt} className="w-full aspect-[4/3] object-cover rounded-lg mb-4" />
+              <img loading="lazy" decoding="async" src={asset("home-private.webp")} alt={t.homePrivateAlt} className="w-full aspect-[4/3] object-cover rounded-lg mb-4" />
               <h3 className="text-xl font-semibold mb-3">{t.homePrivateTitle}</h3>
               <p className="text-slate-600 mb-4">
                 {t.homePrivateText}
@@ -166,7 +167,7 @@ export default function Home() {
               </Link>
             </div>
             <div className="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
-              <img loading="lazy" decoding="async" src="/pl/home-business.webp" alt={t.homeBusinessAlt} className="w-full aspect-[4/3] object-cover rounded-lg mb-4" />
+              <img loading="lazy" decoding="async" src={asset("home-business.webp")} alt={t.homeBusinessAlt} className="w-full aspect-[4/3] object-cover rounded-lg mb-4" />
               <h3 className="text-xl font-semibold mb-3">{t.homeBusinessTitle}</h3>
               <p className="text-slate-600 mb-4">
                 {t.homeBusinessText}
@@ -224,7 +225,7 @@ export default function Home() {
             </div>
 
             <div className="flex">
-              <img loading="lazy" decoding="async" src="/pl/home-energy.webp" alt={t.homeEnergyAlt} className="w-full min-h-[400px] md:min-h-full rounded-2xl object-cover" />
+              <img loading="lazy" decoding="async" src={asset("home-energy.webp")} alt={t.homeEnergyAlt} className="w-full min-h-[400px] md:min-h-full rounded-2xl object-cover" />
             </div>
           </div>
         </div>
@@ -270,9 +271,9 @@ export default function Home() {
             </div>
 
             <div className="space-y-4">
-              <img loading="lazy" decoding="async" src="/pl/team1.webp" alt={t.homeTeamAlt} className="h-44 w-full object-cover rounded-xl" />
-              <img loading="lazy" decoding="async" src="/pl/team2.webp" alt={t.homeInstallAlt} className="h-44 w-full object-cover rounded-xl" />
-              <img loading="lazy" decoding="async" src="/pl/office.webp" alt={t.homeOfficeAlt} className="h-44 w-full object-cover rounded-xl" />
+              <img loading="lazy" decoding="async" src={asset("team1.webp")} alt={t.homeTeamAlt} className="h-44 w-full object-cover rounded-xl" />
+              <img loading="lazy" decoding="async" src={asset("team2.webp")} alt={t.homeInstallAlt} className="h-44 w-full object-cover rounded-xl" />
+              <img loading="lazy" decoding="async" src={asset("office.webp")} alt={t.homeOfficeAlt} className="h-44 w-full object-cover rounded-xl" />
             </div>
           </div>
 

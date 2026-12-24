@@ -5,6 +5,8 @@ import { apiUrl, fetchPackages, fetchPackageById, normalizePackageAssets } from 
 import { priceLabelOf, PRICES } from '../lib/prices.generated';
 import { useLanguage } from '../lib/LanguageContext';
 import type { SupportedLanguage } from '../lib/i18n';
+import { asset, IS_DE } from "../lib/site";
+import { amountForSite, localizePriceText } from "../lib/money";
 
 interface UsePackagesState {
   packages: Package[];
@@ -55,25 +57,25 @@ const packageBase = (
 });
 
 const BASE_PACKAGES: PackageBase[] = [
-  packageBase('anker-smart', 'home', 'premium', 'Anker SOLIX', '/pl/anker-smart-system.webp', null, { isPromo: true, isNew: false, sortOrder: 1 }),
-  packageBase('anker-x1-5kw', 'home', 'premium', 'Anker SOLIX', '/pl/anker-x1-5kwh.webp', null, { isPromo: false, isNew: true, sortOrder: 2 }),
-  packageBase('anker-x1-12kw', 'home', 'premium', 'Anker SOLIX', '/pl/anker-x1-15kwh.webp', null, { isPromo: false, isNew: true, sortOrder: 3 }),
-  packageBase('pv-standard-8', 'home', 'standard', 'Deye + Trina', '/pl/pakiet-deye.webp', null, { isPromo: true, isNew: false, sortOrder: 4 }),
-  packageBase('pv-standard-10', 'home', 'standard', 'Deye + Trina', '/pl/pakiet-deye.webp', null, { isPromo: false, isNew: false, sortOrder: 5 }),
-  packageBase('pv-standard-12', 'home', 'standard', 'Deye + Trina', '/pl/pakiet-deye-2.webp', null, { isPromo: false, isNew: false, sortOrder: 6 }),
-  packageBase('pv-premium-8', 'home', 'premium', 'Sigenergy + AIKO', '/pl/sigenergy-pakiet.webp', null, { isPromo: false, isNew: false, sortOrder: 7 }),
-  packageBase('pv-premium-10', 'home', 'premium', 'Sigenergy + AIKO', '/pl/sigenergy-pakiet.webp', null, { isPromo: false, isNew: false, sortOrder: 8 }),
-  packageBase('pv-premium-12', 'home', 'premium', 'Sigenergy + AIKO', '/pl/sigenergy-pakiet.webp', null, { isPromo: false, isNew: false, sortOrder: 9 }),
-  packageBase('daikin-mt', 'heating', 'standard', 'Daikin', '/pl/daikin-pakiet.webp', null, { isPromo: true, isNew: false, sortOrder: 10 }),
-  packageBase('daikin-ht', 'heating', 'premium', 'Daikin', '/pl/daikin-pakiet.webp', null, { isPromo: true, isNew: false, sortOrder: 11 }),
-  packageBase('vaillant-9', 'heating', 'premium', 'Vaillant', '/pl/vaillant-pakiet.webp', null, { isPromo: false, isNew: true, sortOrder: 12 }),
-  packageBase('vaillant-12', 'heating', 'premium', 'Vaillant', '/pl/vaillant-pakiet-12.webp', null, { isPromo: false, isNew: true, sortOrder: 13 }),
-  packageBase('biznes-30', 'business', 'standard', 'Deye + Trina', '/pl/biznes-deye-30kw.webp', null, { isPromo: false, isNew: false, sortOrder: 14 }),
-  packageBase('biznes-100', 'business', 'standard', 'Sungrow + Trina', '/pl/biznes-sungrow.webp', null, { isPromo: false, isNew: false, sortOrder: 15 }),
-  packageBase('biznes-200', 'business', 'premium', 'Sungrow + Trina', '/pl/biznes-sungrow.webp', null, { isPromo: false, isNew: false, sortOrder: 16 }),
-  packageBase('carport-hybrid', 'carport', 'standard', 'Deye', '/pl/carport-hybrid.webp', null, { isPromo: true, isNew: false, sortOrder: 17 }),
-  packageBase('carport-premium', 'carport', 'premium', 'Sigenergy', '/pl/carport-premium.webp', null, { isPromo: false, isNew: true, sortOrder: 18 }),
-  packageBase('carport-business', 'carport', 'premium', 'Sungrow', '/pl/carport-biznes.webp', null, { isPromo: false, isNew: false, sortOrder: 19 }),
+  packageBase('anker-smart', 'home', 'premium', 'Anker SOLIX', asset('anker-smart-system.webp'), null, { isPromo: true, isNew: false, sortOrder: 1 }),
+  packageBase('anker-x1-5kw', 'home', 'premium', 'Anker SOLIX', asset('anker-x1-5kwh.webp'), null, { isPromo: false, isNew: true, sortOrder: 2 }),
+  packageBase('anker-x1-12kw', 'home', 'premium', 'Anker SOLIX', asset('anker-x1-15kwh.webp'), null, { isPromo: false, isNew: true, sortOrder: 3 }),
+  packageBase('pv-standard-8', 'home', 'standard', 'Deye + Trina', asset('pakiet-deye.webp'), null, { isPromo: true, isNew: false, sortOrder: 4 }),
+  packageBase('pv-standard-10', 'home', 'standard', 'Deye + Trina', asset('pakiet-deye.webp'), null, { isPromo: false, isNew: false, sortOrder: 5 }),
+  packageBase('pv-standard-12', 'home', 'standard', 'Deye + Trina', asset('pakiet-deye-2.webp'), null, { isPromo: false, isNew: false, sortOrder: 6 }),
+  packageBase('pv-premium-8', 'home', 'premium', 'Sigenergy + AIKO', asset('sigenergy-pakiet.webp'), null, { isPromo: false, isNew: false, sortOrder: 7 }),
+  packageBase('pv-premium-10', 'home', 'premium', 'Sigenergy + AIKO', asset('sigenergy-pakiet.webp'), null, { isPromo: false, isNew: false, sortOrder: 8 }),
+  packageBase('pv-premium-12', 'home', 'premium', 'Sigenergy + AIKO', asset('sigenergy-pakiet.webp'), null, { isPromo: false, isNew: false, sortOrder: 9 }),
+  packageBase('daikin-mt', 'heating', 'standard', 'Daikin', asset('daikin-pakiet.webp'), null, { isPromo: true, isNew: false, sortOrder: 10 }),
+  packageBase('daikin-ht', 'heating', 'premium', 'Daikin', asset('daikin-pakiet.webp'), null, { isPromo: true, isNew: false, sortOrder: 11 }),
+  packageBase('vaillant-9', 'heating', 'premium', 'Vaillant', asset('vaillant-pakiet.webp'), null, { isPromo: false, isNew: true, sortOrder: 12 }),
+  packageBase('vaillant-12', 'heating', 'premium', 'Vaillant', asset('vaillant-pakiet-12.webp'), null, { isPromo: false, isNew: true, sortOrder: 13 }),
+  packageBase('biznes-30', 'business', 'standard', 'Deye + Trina', asset('biznes-deye-30kw.webp'), null, { isPromo: false, isNew: false, sortOrder: 14 }),
+  packageBase('biznes-100', 'business', 'standard', 'Sungrow + Trina', asset('biznes-sungrow.webp'), null, { isPromo: false, isNew: false, sortOrder: 15 }),
+  packageBase('biznes-200', 'business', 'premium', 'Sungrow + Trina', asset('biznes-sungrow.webp'), null, { isPromo: false, isNew: false, sortOrder: 16 }),
+  packageBase('carport-hybrid', 'carport', 'standard', 'Deye', asset('carport-hybrid.webp'), null, { isPromo: true, isNew: false, sortOrder: 17 }),
+  packageBase('carport-premium', 'carport', 'premium', 'Sigenergy', asset('carport-premium.webp'), null, { isPromo: false, isNew: true, sortOrder: 18 }),
+  packageBase('carport-business', 'carport', 'premium', 'Sungrow', asset('carport-biznes.webp'), null, { isPromo: false, isNew: false, sortOrder: 19 }),
 ];
 
 const PL_COPY: Record<string, PackageCopy> = {
@@ -252,10 +254,157 @@ const EN_COPY: Record<string, PackageCopy> = {
   'carport-business': { ...PL_COPY['carport-business'], title: 'Carport Business Grid', shortDescription: '3-10 spaces · Sungrow · scalable system from 12 to 50+ kWp', fullDescription: 'Modular business carport with Sungrow grid inverter.', specs: [{ key: 'PV', value: '12-50+ kWp' }, { key: 'Spaces', value: '3-10' }, { key: 'Inverter', value: 'Sungrow' }], promoLabel: 'For business' },
 };
 
-const FALLBACK_COPY: Record<SupportedLanguage, Record<string, PackageCopy>> = {
-  pl: PL_COPY,
-  en: EN_COPY,
+// solimax.de: німецькі тексти фолбеку. Польські програми замінено на BEG (KfW 458).
+const DE_COPY: Record<string, PackageCopy> = {
+  'anker-smart': {
+    title: 'Anker SOLIX Smart System',
+    shortDescription: 'Power Dock + 3x Solarbank 3 + 3x BP2700 + 12x RS40P - 10,8 kW PV, 16,16 kWh Speicher',
+    fullDescription: 'Modulares Anker-SOLIX-Ökosystem mit Power Dock zum Anschluss an den Hausverteiler. Ausgangsleistung 3.600 W.',
+    specs: [{ key: 'PV', value: '10,8 kW' }, { key: 'Speicher', value: '16,16 kWh' }, { key: 'Ausgang', value: '3.600 W' }],
+    promoLabel: 'Modulares System',
+  },
+  'anker-x1-5kw': {
+    title: 'Anker SOLIX X1 5 kW',
+    shortDescription: '12x AIKO 475W · 5,7 kW · Speicher 5 kWh - Wechselrichter Anker X1-H5K-T 3-phasig',
+    fullDescription: 'Kompaktes System mit Wechselrichter Anker X1-H5K-T 5 kW und 5-kWh-Speicher.',
+    specs: [{ key: 'PV', value: '5,7 kW' }, { key: 'Speicher', value: '5 kWh' }, { key: 'Wechselrichter', value: '5 kW 3-phasig' }],
+    promoLabel: null,
+  },
+  'anker-x1-12kw': {
+    title: 'Anker SOLIX X1 12 kW',
+    shortDescription: '24x AIKO 475W · 11,4 kW · Speicher 15 kWh - Wechselrichter Anker X1-H12K-T 3-phasig',
+    fullDescription: 'Leistungsstarkes System mit Wechselrichter Anker X1-H12K-T 12 kW und 15-kWh-Speicher.',
+    specs: [{ key: 'PV', value: '11,4 kW' }, { key: 'Speicher', value: '15 kWh' }, { key: 'Wechselrichter', value: '12 kW 3-phasig' }],
+    promoLabel: null,
+  },
+  'pv-standard-8': {
+    title: 'PV Standard 8 kW',
+    shortDescription: 'DEYE SUN-8K-SG05LP3-EU-SM2 + 18x Trina 445W + Speicher 6 kWh',
+    fullDescription: 'Komplettsystem mit Deye-Hybridwechselrichter und Batteriespeicher.',
+    specs: [{ key: 'PV', value: '8 kW' }, { key: 'Speicher', value: '6 kWh' }, { key: 'Module', value: '18x Trina 445W' }],
+    promoLabel: 'Bestseller',
+  },
+  'pv-standard-10': {
+    title: 'PV Standard 10 kW',
+    shortDescription: 'DEYE SUN-10K-SG05LP3-EU + 22x Trina 445W + Speicher 6 kWh',
+    fullDescription: 'Erweitertes System mit Deye-Hybridwechselrichter 10 kW.',
+    specs: [{ key: 'PV', value: '10 kW' }, { key: 'Speicher', value: '6 kWh' }, { key: 'Module', value: '22x Trina 445W' }],
+    promoLabel: null,
+  },
+  'pv-standard-12': {
+    title: 'PV Standard 12 kW',
+    shortDescription: 'DEYE SUN-12K-SG05LP3-EU + 27x Trina 445W + 2x Speicher, 12 kWh',
+    fullDescription: 'Maximales System mit Deye-Hybridwechselrichter 12 kW und doppeltem Speicher.',
+    specs: [{ key: 'PV', value: '12 kW' }, { key: 'Speicher', value: '12 kWh' }, { key: 'Module', value: '27x Trina 445W' }],
+    promoLabel: null,
+  },
+  'pv-premium-8': {
+    title: 'PV Premium 8 kW',
+    shortDescription: 'Sigenergy 8 kW + 8 kWh + 17x AIKO 475W - KI-Optimierung',
+    fullDescription: 'Premium-System mit Sigenergy SigenStor All-in-One und AIKO-Neostar-Modulen.',
+    specs: [{ key: 'PV', value: '8 kW' }, { key: 'Speicher', value: '8 kWh' }, { key: 'Module', value: '17x AIKO 475W' }],
+    promoLabel: 'Premium',
+  },
+  'pv-premium-10': {
+    title: 'PV Premium 10 kW',
+    shortDescription: 'Sigenergy 8 kW + 16 kWh + 21x AIKO 475W - KI-Optimierung + Glas-Glas',
+    fullDescription: 'Erweitertes Premium-System mit großem Speicher und Glas-Glas-Modulen.',
+    specs: [{ key: 'PV', value: '10 kW' }, { key: 'Speicher', value: '16 kWh' }, { key: 'Module', value: '21x AIKO 475W' }],
+    promoLabel: 'Premium',
+  },
+  'pv-premium-12': {
+    title: 'PV Premium 12 kW',
+    shortDescription: 'Sigenergy 12 kW + 16 kWh + 26x AIKO 475W - maximale Unabhängigkeit',
+    fullDescription: 'Maximales Premium-System für hohe Unabhängigkeit vom Stromnetz.',
+    specs: [{ key: 'PV', value: '12 kW' }, { key: 'Speicher', value: '16 kWh' }, { key: 'Module', value: '26x AIKO 475W' }],
+    promoLabel: 'Premium',
+  },
+  'daikin-mt': {
+    title: 'Daikin Altherma 3 H MT 10 kW',
+    shortDescription: 'Neubau / Fußbodenheizung - bis 65 °C, ETVH12 mit 230-l-Speicher',
+    fullDescription: 'Daikin-Wärmepumpe für Neubauten mit Fußbodenheizung. BEG-Förderung (KfW 458) – Zuschuss bis zu 70 %; die Höhe hängt u. a. vom Haushaltseinkommen ab.',
+    specs: [{ key: 'Leistung', value: '10-kW-Klasse' }, { key: 'Temp.', value: 'bis 65 °C' }, { key: 'Warmwasserspeicher', value: '230 l' }],
+    promoLabel: 'BEG-Förderung',
+  },
+  'daikin-ht': {
+    title: 'Daikin Altherma 3 H HT 14 kW',
+    shortDescription: 'Ältere Heizkörper 80/60 °C - bis 70 °C, ETVH16 mit 180-l-Speicher',
+    fullDescription: 'Hochtemperatur-Wärmepumpe von Daikin für Gebäude mit älteren Heizkörpern.',
+    specs: [{ key: 'Leistung', value: '14 kW' }, { key: 'Temp.', value: 'bis 70 °C' }, { key: 'Warmwasserspeicher', value: '180 l' }],
+    promoLabel: 'BEG-Förderung',
+  },
+  'vaillant-9': {
+    title: 'Vaillant aroTHERM Plus 7 kW',
+    shortDescription: 'R290 Propan, GWP = 3 - bis 75 °C, uniTOWER plus + 190-l-Speicher',
+    fullDescription: 'Umweltfreundliche Vaillant-Wärmepumpe mit natürlichem Kältemittel R290.',
+    specs: [{ key: 'Leistung', value: '7 kW' }, { key: 'Temp.', value: 'bis 75 °C' }, { key: 'Kältemittel', value: 'R290' }],
+    promoLabel: 'R290 Eco',
+  },
+  'vaillant-12': {
+    title: 'Vaillant aroTHERM Plus 12 kW',
+    shortDescription: 'Ältere Heizkörper - bis 75 °C bei -15 °C, uniTOWER plus + 190-l-Speicher',
+    fullDescription: 'Leistungsstarke Vaillant-Wärmepumpe mit R290 für ältere Heizkörper.',
+    specs: [{ key: 'Leistung', value: '12 kW' }, { key: 'Temp.', value: 'bis 75 °C bei -15 °C' }, { key: 'Kältemittel', value: 'R290' }],
+    promoLabel: 'R290 Eco',
+  },
+  'biznes-30': {
+    title: 'PV Gewerbe 30 kW',
+    shortDescription: '2x Deye 15 kW + 65x Trina 460W - optional BESS BYD 27,6 kWh',
+    fullDescription: 'Gewerbliches System mit optionalem BYD-Speicher.',
+    specs: [{ key: 'PV', value: '30 kW' }, { key: 'Wechselrichter', value: '2x Deye 15 kW' }, { key: 'BESS', value: 'BYD 27,6 kWh' }],
+    promoLabel: 'Für Unternehmen',
+  },
+  'biznes-100': {
+    title: 'PV Gewerbe 100 kW',
+    shortDescription: 'Sungrow SG110CX + 218x Trina 460W - optional BESS 225 kWh',
+    fullDescription: 'Gewerbliches System mittlerer Größe mit Sungrow PowerStack.',
+    specs: [{ key: 'PV', value: '100 kW' }, { key: 'Wechselrichter', value: 'Sungrow SG110CX' }, { key: 'BESS', value: '225 kWh' }],
+    promoLabel: 'Gewerbe',
+  },
+  'biznes-200': {
+    title: 'PV Gewerbe 200 kW',
+    shortDescription: '2x Sungrow SG110CX + 435x Trina 460W - optional BESS 514 kWh',
+    fullDescription: 'Großes gewerbliches System mit doppeltem Sungrow PowerStack.',
+    specs: [{ key: 'PV', value: '200 kW' }, { key: 'Wechselrichter', value: '2x Sungrow SG110CX' }, { key: 'BESS', value: '514 kWh' }],
+    promoLabel: 'Gewerbe',
+  },
+  'carport-hybrid': {
+    title: 'Carport Hybrid 3F',
+    shortDescription: '1 Stellplatz · 4,3 kWp · Deye 5 kW · EV-Ladegerät 11 kW AC',
+    fullDescription: 'Solar-Carport für einen Stellplatz mit Deye-Hybridwechselrichter und Anker SOLIX V1 Smart EV Charger 11 kW AC.',
+    specs: [{ key: 'PV', value: '4,3 kWp' }, { key: 'Wechselrichter', value: 'Deye 5 kW' }, { key: 'EV-Ladegerät', value: 'Anker SOLIX V1 Smart EV Charger 11 kW AC (3-phasig, Typ 2)' }],
+    promoLabel: 'Carport',
+  },
+  'carport-premium': {
+    title: 'Carport Premium DC EV',
+    shortDescription: '1 Stellplatz · 4,3 kWp · Sigenergy · DC-Laden 25 kW',
+    fullDescription: 'Premium-Solar-Carport mit Sigenergy und DC-Schnellladen.',
+    specs: [{ key: 'PV', value: '4,3 kWp' }, { key: 'Wechselrichter', value: 'Sigenergy 5 kW' }, { key: 'DC-Laden', value: '25 kW CCS2' }],
+    promoLabel: 'DC Fast',
+  },
+  'carport-business': {
+    title: 'Carport Business Grid',
+    shortDescription: '3-10 Stellplätze · Sungrow · skalierbar von 12 bis 50+ kWp',
+    fullDescription: 'Modularer Gewerbe-Carport mit Sungrow-Netzwechselrichter.',
+    specs: [{ key: 'PV', value: '12-50+ kWp' }, { key: 'Stellplätze', value: '3-10' }, { key: 'Wechselrichter', value: 'Sungrow' }],
+    promoLabel: 'Für Unternehmen',
+  },
 };
+
+// Англійська на solimax.de: без польської програми у Daikin.
+const EN_DE_COPY: Record<string, PackageCopy> = {
+  ...EN_COPY,
+  'daikin-mt': { ...EN_COPY['daikin-mt'], fullDescription: 'Daikin heat pump for new homes with underfloor heating. BEG funding (KfW 458) – grant of up to 70%; the amount depends, among other things, on household income.', promoLabel: 'BEG funding' },
+  'daikin-ht': { ...EN_COPY['daikin-ht'], promoLabel: 'BEG funding' },
+};
+
+const FALLBACK_COPY: Record<SupportedLanguage, Record<string, PackageCopy>> = IS_DE
+  ? { pl: DE_COPY, en: EN_DE_COPY, de: DE_COPY }
+  : {
+    pl: PL_COPY,
+    en: EN_COPY,
+    de: PL_COPY,
+  };
 
 // Ідентифікатори у фолбеку історичні й не збігаються зі slug каталогу.
 // Ціну беремо з того самого генерованого джерела, що й решта сайту, — інакше
@@ -284,12 +433,12 @@ const FALLBACK_SLUG: Record<string, string> = {
 
 const withFallbackPrice = (pkg: Package, language: SupportedLanguage): Package => {
   const slug = FALLBACK_SLUG[pkg.id];
-  const label = slug ? priceLabelOf(slug, language) : null;
+  const label = slug ? localizePriceText(priceLabelOf(slug, language), language) : null;
   if (!label) return pkg;
   return {
     ...pkg,
     priceLabel: label,
-    priceNetto: slug ? PRICES[slug]?.netto ?? null : null,
+    priceNetto: slug ? amountForSite(PRICES[slug]?.netto ?? null) : null,
     priceIndicative: Boolean(slug && PRICES[slug]?.indicative),
   };
 };

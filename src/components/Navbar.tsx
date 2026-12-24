@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { useLanguage } from "../lib/LanguageContext";
-import type { SupportedLanguage } from "../lib/i18n";
+import { supportedLanguages, type SupportedLanguage } from "../lib/i18n";
 import logoDark from "../assets/logo-dark.svg";
 import { useCart } from "../lib/CartContext";
 import CartDrawer from "./CartDrawer";
@@ -10,6 +10,7 @@ import CartDrawer from "./CartDrawer";
 const languageLabels: Record<SupportedLanguage, string> = {
   pl: "PL",
   en: "EN",
+  de: "DE",
 };
 
 export default function Navbar() {
@@ -77,7 +78,7 @@ export default function Navbar() {
 
   const languageSwitcher = (
     <div className="flex items-center gap-1 rounded-full border border-slate-200 bg-white px-1 py-1">
-      {(Object.keys(languageLabels) as SupportedLanguage[]).map((lang) => (
+      {supportedLanguages.map((lang) => (
         <button
           key={lang}
           onClick={() => setLanguage(lang)}

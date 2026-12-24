@@ -4,6 +4,7 @@ import { Umbrella, Sun, Zap, Euro } from "lucide-react";
 import LeadFormSection from "../components/LeadFormSection";
 import PromoBanner from "../components/PromoBanner";
 import { useLanguage } from "../lib/LanguageContext";
+import { asset } from "../lib/site";
 
 export default function Carport() {
   const { t } = useLanguage();
@@ -17,10 +18,10 @@ export default function Carport() {
           loop
           playsInline
           preload="metadata"
-          poster="/pl/hero-carport-poster.webp"
+          poster={asset("hero-carport-poster.webp")}
           className="absolute inset-0 w-full h-full object-cover"
         >
-          <source src="/pl/hero-carport-720.mp4" type="video/mp4" />
+          <source src={asset("hero-carport-720.mp4")} type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent" />
         <div className="relative z-10 flex h-full min-h-[60vh] md:min-h-[72vh] lg:min-h-[75vh] items-center">
@@ -90,7 +91,7 @@ export default function Carport() {
 
             <div className="bg-white rounded-2xl overflow-hidden">
               <img loading="lazy" decoding="async"
-                src="/pl/carport-home.webp"
+                src={asset("carport-home.webp")}
                 alt={t.carportHomeAlt}
                 className="w-full h-full object-cover"
                 style={{ minHeight: '320px' }}
@@ -99,7 +100,7 @@ export default function Carport() {
 
             <div className="bg-white rounded-2xl overflow-hidden">
               <img loading="lazy" decoding="async"
-                src="/pl/carport-business.webp"
+                src={asset("carport-business.webp")}
                 alt={t.carportBusinessAlt}
                 className="w-full h-full object-cover"
                 style={{ minHeight: '320px' }}

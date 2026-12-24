@@ -3,6 +3,7 @@ import { useState } from "react";
 import LeadFormSection from "../components/LeadFormSection";
 import { apiUrl } from "../lib/api";
 import { useLanguage } from "../lib/LanguageContext";
+import { COMPANY_DE, IS_DE } from "../lib/site";
 
 const CONTACT_PHONE_DISPLAY = "+48 732 071 337";
 const CONTACT_PHONE_TEL = "+48732071337";
@@ -10,7 +11,10 @@ const SALES_PHONE_DISPLAY = "+48 732 071 393";
 const SALES_PHONE_TEL = "+48732071393";
 const SUPPORT_PHONE_DISPLAY = "+48 732 071 670";
 const SUPPORT_PHONE_TEL = "+48732071670";
-const CALLBACK_EMAIL_PLACEHOLDER = "callback@solimax.pl";
+const CALLBACK_EMAIL_PLACEHOLDER = IS_DE ? "callback@solimax.de" : "callback@solimax.pl";
+// Адреса для карти на solimax.de: лише зовнішнє посилання, без вбудованого iframe
+// (iframe Google Maps — запит до третьої сторони без згоди).
+const DE_MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Kolonnenstra%C3%9Fe+8%2C+10827+Berlin";
 
 type ProductType = "pv" | "heat_pump";
 
@@ -50,7 +54,9 @@ const initialCallbackData: CallbackFormData = {
 
 export default function Kontakty() {
   const { t } = useLanguage();
-  const contacts = [
+  const contacts = IS_DE
+    ? [{ title: t.kontaktMainContactTitle, phone: COMPANY_DE.phone, tel: COMPANY_DE.phoneTel, email: COMPANY_DE.email }]
+    : [
     { title: t.kontaktMainContactTitle, phone: CONTACT_PHONE_DISPLAY, tel: CONTACT_PHONE_TEL, email: "info@solimax.pl" },
     { title: t.kontaktSalesTitle, phone: SALES_PHONE_DISPLAY, tel: SALES_PHONE_TEL, email: "sales@solimax.pl" },
     { title: t.kontaktSupportTitle, phone: SUPPORT_PHONE_DISPLAY, tel: SUPPORT_PHONE_TEL, email: "support@solimax.pl" },
@@ -549,13 +555,13 @@ export default function Kontakty() {
               <div className="space-y-3">
                 <h3 className="font-semibold text-slate-900">{t.kontaktAddressTitle}</h3>
                 <p className="text-slate-700 text-sm sm:text-base">
-                  Solimax Sp. z o.o.<br />
-                  ul. Ruska 22<br />
+                  {IS_DE ? COMPANY_DE.name : "Solimax Sp. z o.o."}<br />
+                  {IS_DE ? COMPANY_DE.street : "ul. Ruska 22"}<br />
                   {t.kontaktAddressLine3}
                 </p>
                 <div className="pt-2">
                   <h3 className="font-semibold text-slate-900">{t.kontaktTaxId}</h3>
-                  <p className="text-slate-700 text-sm">8971959206</p>
+                  <p className="text-slate-700 text-sm">{IS_DE ? COMPANY_DE.vatId : "8971959206"}</p>
                 </div>
               </div>
               <div className="space-y-3">
@@ -580,6 +586,16 @@ export default function Kontakty() {
               </div>
             </div>
             
+            {IS_DE ? (
+              <a
+                href={DE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-yellow-600 hover:text-yellow-500 font-medium text-sm"
+              >
+                {t.kontaktOpenMaps}
+              </a>
+            ) : (<>
             {/* Google Maps Embed */}
             <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
               <iframe
@@ -602,9 +618,12 @@ export default function Kontakty() {
             >
               {t.kontaktOpenMaps}
             </a>
+            </>)}
           </div>
 
-          {/* Prawa kolumna - opinie Google */}
+          {/* solimax.de: блок «opinie Google» з прикладами відгуків не показуємо —
+              у DE це були б неперевірені відгуки (UWG / Omnibus). */}
+          {!IS_DE && (
           <div className="space-y-4">
             <h3 className="font-semibold text-slate-900">{t.kontaktReviewsTitle}</h3>
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
@@ -688,6 +707,7 @@ export default function Kontakty() {
               </a>
             </div>
           </div>
+          )}
         </div>
         <p className="pt-4 border-t border-slate-200 text-slate-700 text-sm sm:text-base">
           {t.kontaktBottomNote}

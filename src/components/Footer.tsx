@@ -1,6 +1,8 @@
 // src/components/Footer.tsx
 import { Link } from "react-router-dom";
 import { useLanguage } from "../lib/LanguageContext";
+import { COMPANY_DE, IS_DE } from "../lib/site";
+import { openCookieSettings } from "./CookieBanner";
 
 export default function Footer() {
   const { t } = useLanguage();
@@ -23,11 +25,28 @@ export default function Footer() {
           <Link to="/kontakt" className="hover:text-slate-900">{t.footerContact}</Link>
         </nav>
 
+        {IS_DE ? (
+          // solimax.de: обов'язкові правові посилання (Impressum · Datenschutz · AGB ·
+          // Widerrufsbelehrung · Vertrag hier widerrufen · Cookie-Einstellungen).
+          // Назви — німецькою незалежно від мови інтерфейсу: це назви документів.
+          <div className="flex flex-col gap-2">
+            <Link to="/impressum" className="hover:text-slate-900">Impressum</Link>
+            <Link to="/datenschutz" className="hover:text-slate-900">Datenschutz</Link>
+            <Link to="/agb" className="hover:text-slate-900">AGB</Link>
+            <Link to="/widerrufsbelehrung" className="hover:text-slate-900">Widerrufsbelehrung</Link>
+            <Link to="/vertrag-widerrufen" className="font-medium hover:text-slate-900">Vertrag hier widerrufen</Link>
+            <button type="button" onClick={openCookieSettings} className="text-left hover:text-slate-900">Cookie-Einstellungen</button>
+            <div className="pt-2 text-xs text-slate-500">
+              {COMPANY_DE.name} · {COMPANY_DE.street} · {COMPANY_DE.zipCity}
+            </div>
+          </div>
+        ) : (
         <div className="flex flex-col gap-2">
           <Link to="/polityka-konfidentsiinosti" className="hover:text-slate-900">{t.footerPrivacyPolicy}</Link>
           <Link to="/cookies" className="hover:text-slate-900">{t.footerCookies}</Link>
           <Link to="/dani-kompanii" className="hover:text-slate-900">{t.footerCompanyData}</Link>
         </div>
+        )}
       </div>
     </footer>
   );
