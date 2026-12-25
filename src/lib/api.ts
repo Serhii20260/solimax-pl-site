@@ -34,6 +34,43 @@ export const normalizeAssetUrl = (url: string): string => {
   return IS_DE && normalized.startsWith('/pl/') ? BASE_URL + normalized.slice(4) : normalized;
 };
 
+/**
+ * solimax.de, англійська: англійські тексти пакетів в API написані для
+ * польського ринку. Рядок про польську дотацію «Czyste Powietrze … zł» у
+ * компонентах теплових насосів замінюємо німецьким відповідником (той самий
+ * зміст, що в translations.de: BEG / KfW 458). Німецькі тексти цього рядка не мають.
+ */
+const EN_DE_SUBSIDY_ROW = {
+  key: 'Funding in Germany',
+  value:
+    'Generally eligible under the BEG heating subsidy (KfW 458), provided the programme applies at the time of application; amount depends on the property, use and household income',
+};
+const fixEnDeComponents = (components: unknown): unknown => {
+  const fixRows = (list: unknown): unknown =>
+    Array.isArray(list)
+      ? list.map((c) =>
+          c && typeof c === 'object' && Array.isArray((c as { sections?: unknown }).sections)
+            ? {
+                ...(c as object),
+                sections: (c as { sections: Array<{ items?: Array<{ key?: string }> }> }).sections.map((sec) =>
+                  sec && Array.isArray(sec.items)
+                    ? { ...sec, items: sec.items.map((it) => (it && it.key === 'Czyste Powietrze' ? EN_DE_SUBSIDY_ROW : it)) }
+                    : sec,
+                ),
+              }
+            : c,
+        )
+      : list;
+  if (typeof components === 'string' && components.includes('Czyste Powietrze')) {
+    try {
+      return JSON.stringify(fixRows(JSON.parse(components)));
+    } catch {
+      return components;
+    }
+  }
+  return Array.isArray(components) ? fixRows(components) : components;
+};
+
 /** Те саме для одного пакета: imageUrl + галерея images (рядок JSON або масив). */
 export const normalizePackageAssets = <T extends { imageUrl?: string | null; images?: unknown }>(pkg: T): T => {
   if (!pkg) return pkg;
@@ -44,6 +81,8 @@ export const normalizePackageAssets = <T extends { imageUrl?: string | null; ima
     if (typeof priced.priceLabel === 'string') priced.priceLabel = localizePriceText(priced.priceLabel);
     if (priced.priceNetto != null) priced.priceNetto = amountForSite(priced.priceNetto);
     if (priced.price != null) priced.price = amountForSite(priced.price);
+    const withComponents = out as T & { components?: unknown };
+    if (withComponents.components) withComponents.components = fixEnDeComponents(withComponents.components);
   }
   if (typeof out.imageUrl === 'string') {
     out.imageUrl = normalizeAssetUrl(out.imageUrl) as T['imageUrl'];

@@ -2,6 +2,7 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import { IS_DE } from './site';
 import { formatEur, netSuffix } from './money';
+import { vatClassOf, type VatClass } from './vat';
 
 export interface CartItem {
   id: string;
@@ -10,7 +11,12 @@ export interface CartItem {
   priceDisplay: string;
   image: string;
   quantity: number;
+  /** solimax.de: клас ПДВ позиції (src/lib/vat.ts). На solimax.pl відсутній. */
+  vat?: VatClass;
 }
+
+/** solimax.de: клас ПДВ позиції кошика; для старих кошиків — за id/slug. */
+export const cartItemVat = (item: CartItem): VatClass => item.vat ?? vatClassOf(item.id);
 
 interface CartContextType {
   cart: CartItem[];
@@ -72,6 +78,7 @@ function normalizeCartItem(item: Partial<Omit<CartItem, 'price'>> & { price?: un
     priceDisplay: item.priceDisplay ? String(item.priceDisplay) : '',
     image: item.image ? String(item.image) : '',
     quantity: normalizeQuantity(item.quantity),
+    ...(item.vat === 'pv0' || item.vat === 'std19' || item.vat === 'b2b' ? { vat: item.vat } : {}),
   };
 }
 

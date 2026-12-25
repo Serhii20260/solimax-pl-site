@@ -6,6 +6,8 @@ import { supportedLanguages, type SupportedLanguage } from "../lib/i18n";
 import logoDark from "../assets/logo-dark.svg";
 import { useCart } from "../lib/CartContext";
 import CartDrawer from "./CartDrawer";
+import { IS_DE } from "../lib/site";
+import { VatModeSwitch } from "./Vat";
 
 const languageLabels: Record<SupportedLanguage, string> = {
   pl: "PL",
@@ -174,6 +176,9 @@ export default function Navbar() {
           {/* Language selector */}
           {languageSwitcher}
 
+          {/* solimax.de: MwSt.-Anzeige 0 % (PV) | 19 % */}
+          {IS_DE && <VatModeSwitch />}
+
           {/* Cart icon */}
           <button
             onClick={() => setCartOpen(true)}
@@ -250,6 +255,11 @@ export default function Navbar() {
               {item.label}
             </NavLink>
           ))}
+          {IS_DE && (
+            <div className="pt-3">
+              <VatModeSwitch className="w-fit" />
+            </div>
+          )}
         </div>
       )}
     </header>

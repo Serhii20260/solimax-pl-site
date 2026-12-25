@@ -5,7 +5,8 @@ import { useCart } from "../lib/CartContext";
 import { apiUrl, normalizePackageAssets } from "../lib/api";
 import ProductCard from "../components/ProductCard";
 import { useLanguage } from "../lib/LanguageContext";
-import { asset } from "../lib/site";
+import { asset, IS_DE } from "../lib/site";
+import { vatClassOf } from "../lib/vat";
 
 interface SpecRow {
   key: string;
@@ -49,7 +50,8 @@ export default function Anker() {
   const bySubcat = (sub: string) => products.filter((p) => p.subcategory === sub);
 
   const handleAddToCart = (id: string, title: string, price: number | string | null | undefined, priceLabel: string, imageUrl: string) => {
-    addToCart({ id, name: title, price, priceDisplay: priceLabel, image: imageUrl, quantity: 1 });
+    const product = IS_DE ? products.find((p) => p.id === id) : undefined;
+    addToCart({ id, name: title, price, priceDisplay: priceLabel, image: imageUrl, quantity: 1, ...(product ? { vat: vatClassOf({ ...product, category: "anker_product" }) } : {}) });
   };
 
   return (
@@ -109,6 +111,7 @@ export default function Anker() {
                     imageUrl={p.imageUrl}
                     priceLabel={p.priceLabel}
                     price={p.priceNetto ?? p.price}
+                    vatSubject={{ ...p, category: "anker_product" }}
                     onBuy={handleAddToCart}
                     onDetails={(slug) => navigate("/anker/" + slug)}
                   />
@@ -138,6 +141,7 @@ export default function Anker() {
                     imageUrl={p.imageUrl}
                     priceLabel={p.priceLabel}
                     price={p.priceNetto ?? p.price}
+                    vatSubject={{ ...p, category: "anker_product" }}
                     onBuy={handleAddToCart}
                     onDetails={(slug) => navigate("/anker/" + slug)}
                   />
@@ -167,6 +171,7 @@ export default function Anker() {
                     imageUrl={p.imageUrl}
                     priceLabel={p.priceLabel}
                     price={p.priceNetto ?? p.price}
+                    vatSubject={{ ...p, category: "anker_product" }}
                     onBuy={handleAddToCart}
                     onDetails={(slug) => navigate("/anker/" + slug)}
                   />
@@ -196,6 +201,7 @@ export default function Anker() {
                     imageUrl={p.imageUrl}
                     priceLabel={p.priceLabel}
                     price={p.priceNetto ?? p.price}
+                    vatSubject={{ ...p, category: "anker_product" }}
                     onBuy={handleAddToCart}
                     onDetails={(slug) => navigate("/anker/" + slug)}
                   />

@@ -19,10 +19,14 @@ export const DE_TEST_PLN_PER_EUR = 4.25;
 /** Позначка для коду й тестів: ціни DE — тестові. */
 export const DE_PRICES_ARE_TEST_VALUES = true;
 
+/** Правило округлення сум DE: ≥ 1000 € — до 10 €, менше — до 1 €. */
+export function roundEur(eur: number): number {
+  return Math.abs(eur) >= 1000 ? Math.round(eur / 10) * 10 : Math.round(eur);
+}
+
 /** PLN -> EUR за тестовим курсом; ≥ 1000 € округлюємо до 10 €, менше — до 1 €. */
 export function plnToEur(pln: number): number {
-  const eur = pln / DE_TEST_PLN_PER_EUR;
-  return Math.abs(eur) >= 1000 ? Math.round(eur / 10) * 10 : Math.round(eur);
+  return roundEur(pln / DE_TEST_PLN_PER_EUR);
 }
 
 /** EUR -> PLN (для введених користувачем сум у калькуляторі DE). */

@@ -106,3 +106,16 @@ docker run --rm -v $PWD:/app -w /app node:20-alpine sh -c 'npm ci && npm run bui
 * `/de/uploads/` -> аліас на каталог завантажень PL (`/var/www/solimax.pl/pl/uploads/`),
   бо шляхи картинок у базі записані як `/pl/...` і на DE переписуються на `/de/...`.
 * Крок «старі чанки» (`cp -an`) — так само, як для PL.
+
+### solimax.de: ПДВ і калькулятор (25.12.2026)
+
+* Ціни DE — нетто, показ за класом ПДВ (`src/lib/vat.ts`): `pv0` (§ 12 Abs. 3 UStG,
+  «inkl. 0 % MwSt.» + ⓘ), `std19` (брутто 19 %), `b2b` («netto zzgl. MwSt. · nur für
+  Gewerbekunden»). Перемикач «MwSt.: 0 % (PV) | 19 %» у шапці й кошику
+  (localStorage `solimax_vat_mode`), одноразова смуга внизу після cookie-вибору
+  (`solimax_vat_notice_seen`). У замовленні з pv0-позиціями в режимі 0 % —
+  обов'язкове підтвердження § 12 Abs. 3; `vatMode`/`vatDeclaration` ідуть у заявку (meta).
+* Калькулятор DE: ціна струму 0,37 €/kWh (BDEW 2026), Einspeisevergütung 0,078 €/kWh —
+  `ENERGY_DE` у `src/lib/site.ts`.
+* Бекенд: автоматичне підтвердження Widerruf клієнтові (source `widerruf_de`) —
+  через наявний SMTP (`SMTP_*`); необов'язково `WIDERRUF_FROM` (адреса відправника).

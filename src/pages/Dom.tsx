@@ -6,7 +6,8 @@ import PromoBanner from "../components/PromoBanner";
 import { useLanguage } from "../lib/LanguageContext";
 import { COMBOS } from '../lib/prices.generated';
 import { localizePriceText } from '../lib/money';
-import { asset } from "../lib/site";
+import { asset, IS_DE } from "../lib/site";
+import { VatPrice } from "../components/Vat";
 
 export default function Dom() {
   const { t, language } = useLanguage();
@@ -39,18 +40,21 @@ export default function Dom() {
       name: t.domConfigStandardName,
       desc: t.domConfigStandardDesc,
       price: localizePriceText(COMBOS['dom-standard'][language === 'en' ? 'en' : 'pl'], language),
+      combo: 'dom-standard',
       link: "/propozycje",
     },
     {
       name: t.domConfigPremiumName,
       desc: t.domConfigPremiumDesc,
       price: localizePriceText(COMBOS['dom-premium'][language === 'en' ? 'en' : 'pl'], language),
+      combo: 'dom-premium',
       link: "/propozycje",
     },
     {
       name: t.domConfigHeatPumpName,
       desc: t.domConfigHeatPumpDesc,
       price: localizePriceText(COMBOS['dom-heatpump'][language === 'en' ? 'en' : 'pl'], language),
+      combo: 'dom-heatpump',
       link: "/propozycje",
     },
   ];
@@ -219,7 +223,11 @@ export default function Dom() {
                   <p className="text-xs text-slate-500 mt-0.5">{c.desc}</p>
                 </div>
                 <div className="flex items-end justify-between gap-2">
+                  {IS_DE ? (
+                    <VatPrice as="span" label={c.price} subject={c.combo} comboSlug={c.combo} className="text-lg font-bold text-slate-900" />
+                  ) : (
                   <span className="text-lg font-bold text-slate-900">{c.price}</span>
+                  )}
                   <Link to={c.link} className="text-sm text-yellow-600 font-medium hover:text-yellow-500 whitespace-nowrap">{t.domConfigDetails}</Link>
                 </div>
               </div>

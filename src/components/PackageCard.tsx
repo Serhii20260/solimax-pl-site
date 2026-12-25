@@ -1,6 +1,8 @@
 // src/components/PackageCard.tsx
 import type { Package } from '../lib/api';
 import { TIER_LABELS } from '../lib/api';
+import { IS_DE } from '../lib/site';
+import { VatPrice } from './Vat';
 
 interface PackageCardProps {
   pkg: Package;
@@ -89,11 +91,13 @@ export default function PackageCard({ pkg, onClick }: PackageCardProps) {
 
         {/* Price & CTA */}
         <div className="mt-4 flex items-center justify-between">
-          {pkg.priceLabel && (
+          {pkg.priceLabel && (IS_DE ? (
+            <VatPrice label={pkg.priceLabel} subject={{ ...pkg, slug: (pkg as { slug?: string }).slug ?? pkg.id }} className="text-sm font-semibold text-slate-900" />
+          ) : (
             <div className="text-sm font-semibold text-slate-900">
               {pkg.priceLabel}
             </div>
-          )}
+          ))}
           <button className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-yellow-600 hover:text-yellow-700 transition">
             Szczegóły
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

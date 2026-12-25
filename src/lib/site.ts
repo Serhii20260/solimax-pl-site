@@ -27,6 +27,20 @@ export const asset = (file: string): string => `${BASE_URL}${file.replace(/^\/+/
  */
 export const API_BASE_PROD = IS_DE ? "/de-api" : "/pl-api";
 
+/**
+ * solimax.de: тарифи для калькулятора (EUR/kWh). Модель калькулятора рахує в PLN,
+ * тому CalculatorWizard переводить їх тим самим тестовим курсом, що й суми (money.ts).
+ *  - elecPriceEurPerKwh: середня ціна електроенергії для домогосподарств, BDEW
+ *    Strompreisanalyse 2026 — 37,3 ct/kWh (округлено до 0,37 €). Власної цифри немає.
+ *  - exportCreditEurPerKwh: EEG-Einspeisevergütung Teileinspeisung ≤ 10 kWp
+ *    (~7,8 ct/kWh у 2026; зменшується на 1 % кожні пів року).
+ * На solimax.pl не використовується (там — польські значення в калькуляторі).
+ */
+export const ENERGY_DE = {
+  elecPriceEurPerKwh: 0.37,
+  exportCreditEurPerKwh: 0.078,
+} as const;
+
 /** Телефон, що показується як основний контакт. */
 export const CONTACT_PHONE = IS_DE
   ? { display: "+48 71 811 20 11", tel: "+48718112011" } // ТИМЧАСОВИЙ тестовий номер для DE

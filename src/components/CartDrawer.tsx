@@ -2,6 +2,9 @@
 import { formatZlotyAmount, formatCartAmount, normalizeCartPrice, useCart } from '../lib/CartContext';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../lib/LanguageContext';
+import { IS_DE } from '../lib/site';
+import { formatEur } from '../lib/money';
+import { CartVatTotal, useCartVat } from './Vat';
 
 interface Props {
   isOpen: boolean;
@@ -12,6 +15,7 @@ export default function CartDrawer({ isOpen, onClose }: Props) {
   const { cart, removeFromCart, updateQuantity } = useCart();
   const navigate = useNavigate();
   const { t, language } = useLanguage();
+  const cartVat = useCartVat(cart);
 
   const total = cart.reduce((sum, item) => {
     const price = normalizeCartPrice(item.price);
@@ -83,9 +87,15 @@ export default function CartDrawer({ isOpen, onClose }: Props) {
                     <p className="text-sm font-semibold text-slate-900 leading-tight">{item.name}</p>
                     <p className="text-sm text-slate-500 mt-0.5">
                       {price !== null ? (
+                        IS_DE ? (
+                          <>
+                            {cartVat.unitLabel(item)} x {item.quantity} = <span className="font-semibold text-slate-800">{formatEur((cartVat.unit(item) ?? 0) * item.quantity)}</span>
+                          </>
+                        ) : (
                         <>
                           {item.priceDisplay} x {item.quantity} = <span className="font-semibold text-slate-800">{formatZlotyAmount(lineTotal ?? 0)}</span>
                         </>
+                        )
                       ) : (
                         <span className="font-semibold text-slate-800">{item.priceDisplay || t.cartPriceOnRequest}</span>
                       )}
@@ -123,10 +133,14 @@ export default function CartDrawer({ isOpen, onClose }: Props) {
         {/* Footer */}
         {cart.length > 0 && (
           <div className="p-4 border-t border-slate-200 space-y-3 bg-white">
+            {IS_DE ? (
+              <CartVatTotal cart={cart} label={t.cartTotal} labelClassName="font-semibold text-slate-700" amountClassName="text-xl font-bold text-slate-900" />
+            ) : (
             <div className="flex justify-between items-center">
               <span className="font-semibold text-slate-700">{t.cartTotal}</span>
               <span className="text-xl font-bold text-slate-900">{formatCartAmount(total, language)}</span>
             </div>
+            )}
             <button
               onClick={() => { onClose(); navigate('/zamow'); }}
               className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-3.5 rounded-xl transition-colors"

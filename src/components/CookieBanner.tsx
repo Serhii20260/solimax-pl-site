@@ -23,14 +23,21 @@ export default function CookieBanner() {
 
   if (!visible) return null;
 
+  // solimax.de: смуга про ПДВ (components/Vat.tsx) чекає на вибір у цьому банері.
+  const announce = () => {
+    if (IS_DE) window.dispatchEvent(new Event("solimax:cookie-choice"));
+  };
+
   const accept = () => {
     localStorage.setItem("cookie-consent", "accepted");
     setVisible(false);
+    announce();
   };
 
   const decline = () => {
     localStorage.setItem("cookie-consent", "declined");
     setVisible(false);
+    announce();
   };
 
   return (

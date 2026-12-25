@@ -47,12 +47,25 @@ Textform zu. Der Vertragstext ist nach Abschluss der Bestellung im Kundenkonto e
 
 ## § 4 Preise und Versandkosten
 
-(1) Alle Preise sind Endpreise in Euro einschließlich der gesetzlichen Umsatzsteuer. Für die Lieferung und
-Installation von Photovoltaikanlagen einschließlich Speicher auf oder in der Nähe von Wohngebäuden mit einer
-installierten Bruttoleistung von bis zu 30 kWp gilt unter den Voraussetzungen des § 12 Abs. 3 UStG ein
-Umsatzsteuersatz von 0 %. Ob die Voraussetzungen vorliegen, bestätigt der Kunde bei der Bestellung.
+(1) Die gegenüber Verbrauchern angegebenen Preise sind Endpreise in Euro einschließlich der gesetzlichen
+Umsatzsteuer. Für die Lieferung und Installation von Photovoltaikanlagen und deren wesentlichen Komponenten
+einschließlich Stromspeichern gilt nach § 12 Abs. 3 UStG ein Umsatzsteuersatz von 0 %, wenn die Anlage auf oder in
+der Nähe von Privatwohnungen, Wohnungen sowie öffentlichen und anderen Gebäuden, die für dem Gemeinwohl dienende
+Tätigkeiten genutzt werden, installiert wird; dies gilt als erfüllt, wenn die installierte Bruttoleistung der
+Anlage laut Marktstammdatenregister nicht mehr als 30 kWp beträgt bzw. betragen wird. Preise solcher Produkte werden
+als „inkl. 0 % MwSt.“ ausgewiesen. Der Nullsteuersatz wird nur berechnet, wenn der Kunde bei der Bestellung bestätigt,
+dass er Betreiber der Anlage ist und die Voraussetzungen des § 12 Abs. 3 UStG erfüllt sind.
 
-(2) Zusätzlich anfallende Liefer- und Versandkosten werden in der Produktdarstellung und im Bestellprozess vor
+(2) Liegen die Voraussetzungen des § 12 Abs. 3 UStG nicht vor oder gibt der Kunde die Bestätigung nicht ab, gilt der
+Regelsteuersatz von 19 %; der Preis inkl. 19 % MwSt. ist jeweils beim Produkt angegeben bzw. über die Anzeigeoption
+„MwSt.: 19 %“ einsehbar. Produkte, die nicht unter § 12 Abs. 3 UStG fallen (z. B. Wärmepumpen, Ladestationen für
+Elektrofahrzeuge), werden stets inkl. 19 % MwSt. ausgewiesen.
+
+(3) Angebote, die als „netto zzgl. MwSt. · nur für Gewerbekunden“ gekennzeichnet sind, richten sich ausschließlich
+an Unternehmer im Sinne des § 14 BGB; die Preise verstehen sich zuzüglich der jeweils gültigen gesetzlichen
+Umsatzsteuer.
+
+(4) Zusätzlich anfallende Liefer- und Versandkosten werden in der Produktdarstellung und im Bestellprozess vor
 Abgabe der Bestellung gesondert angegeben.
 
 ## § 5 Lieferung

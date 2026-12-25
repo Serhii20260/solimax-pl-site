@@ -5,6 +5,7 @@ import { useLanguage } from '../lib/LanguageContext'
 import { priceLabelOf, PRICES } from '../lib/prices.generated'
 import { asset, IS_DE } from "../lib/site";
 import { localizePriceText } from "../lib/money";
+import { VatPrice } from "../components/Vat";
 
 type PackageCard = {
   id: string
@@ -33,7 +34,11 @@ function CardPrice({ id, lang, note }: { id: string; lang: string; note: string 
   const indicative = PRICES[id]?.indicative
   return (
     <>
+      {IS_DE ? (
+        <VatPrice as="p" label={label} subject={id} className="text-2xl font-bold text-slate-900" />
+      ) : (
       <p className="text-2xl font-bold text-slate-900">{label}</p>
+      )}
       {indicative && <p className="text-xs text-slate-500 mt-0.5">{note}</p>}
     </>
   )

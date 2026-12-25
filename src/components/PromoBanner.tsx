@@ -4,6 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import { useBannerPackages } from '../hooks/usePackages';
 import type { Package } from '../lib/api';
 import { useLanguage } from '../lib/LanguageContext';
+import { IS_DE } from '../lib/site';
+import { VatPrice } from './Vat';
 
 interface PromoBannerProps {
   /** Auto-slide interval in ms (default: 2000) */
@@ -151,9 +153,11 @@ export default function PromoBanner({
         </div>
         <h3 className="text-lg font-semibold text-slate-900 line-clamp-1">{currentPackage.title}</h3>
         <p className="mt-1 text-sm text-slate-600 line-clamp-2">{currentPackage.shortDescription}</p>
-        {currentPackage.priceLabel && (
+        {currentPackage.priceLabel && (IS_DE ? (
+          <VatPrice label={currentPackage.priceLabel} subject={{ ...currentPackage, slug: (currentPackage as { slug?: string }).slug ?? currentPackage.id }} className="text-sm font-medium text-slate-900" wrapClassName="mt-2" />
+        ) : (
           <div className="mt-2 text-sm font-medium text-slate-900">{currentPackage.priceLabel}</div>
-        )}
+        ))}
       </div>
     </div>
   );
@@ -190,9 +194,11 @@ export default function PromoBanner({
         </div>
         <h3 className="text-xl font-semibold text-slate-900 mb-2">{currentPackage.title}</h3>
         <p className="text-sm text-slate-600 line-clamp-3">{currentPackage.shortDescription}</p>
-        {currentPackage.priceLabel && (
+        {currentPackage.priceLabel && (IS_DE ? (
+          <VatPrice label={currentPackage.priceLabel} subject={{ ...currentPackage, slug: (currentPackage as { slug?: string }).slug ?? currentPackage.id }} className="text-base font-semibold text-slate-900" wrapClassName="mt-4" />
+        ) : (
           <div className="mt-4 text-base font-semibold text-slate-900">{currentPackage.priceLabel}</div>
-        )}
+        ))}
       </div>
 
       <div className="h-12 bg-slate-100 flex items-center justify-center px-5 border-t border-slate-200">
@@ -236,7 +242,11 @@ export default function PromoBanner({
 
           {currentPackage.priceLabel && (
             <div className="mt-4 pt-4 border-t border-slate-200">
+              {IS_DE ? (
+                <VatPrice as="span" label={currentPackage.priceLabel} subject={{ ...currentPackage, slug: (currentPackage as { slug?: string }).slug ?? currentPackage.id }} className="text-lg font-bold text-slate-900" />
+              ) : (
               <span className="text-lg font-bold text-slate-900">{currentPackage.priceLabel}</span>
+              )}
             </div>
           )}
         </div>

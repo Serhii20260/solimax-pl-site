@@ -4,6 +4,7 @@ import { useParams, Link } from 'react-router-dom';
 import { apiUrl, normalizePackageAssets } from '../lib/api';
 import { useLanguage } from '../lib/LanguageContext';
 import { IS_DE } from '../lib/site';
+import { VatPrice } from '../components/Vat';
 
 interface Spec {
   key: string;
@@ -258,7 +259,11 @@ export default function PropozycjeDetails() {
               <p className="text-slate-600 mt-2">{pkg.shortDescription}</p>
               {pkg.priceLabel && (
                 <>
+                  {IS_DE ? (
+                    <VatPrice as="p" label={pkg.priceLabel} subject={pkg} className="text-2xl font-bold text-slate-900" wrapClassName="mt-3" />
+                  ) : (
                   <p className="text-2xl font-bold text-slate-900 mt-3">{pkg.priceLabel}</p>
+                  )}
                   <p className="text-xs text-slate-500 mt-1">
                     {pkg.priceIndicative
                       ? t.propozycjePriceIndicativeNote
@@ -382,9 +387,11 @@ export default function PropozycjeDetails() {
 
           {/* Price and CTA */}
           <div className="bg-white rounded-xl border border-slate-200 p-6">
-            {pkg.priceLabel && (
+            {pkg.priceLabel && (IS_DE ? (
+              <VatPrice as="p" label={pkg.priceLabel} subject={pkg} className="text-3xl font-bold text-slate-900" wrapClassName="mb-4" />
+            ) : (
               <p className="text-3xl font-bold text-slate-900 mb-4">{pkg.priceLabel}</p>
-            )}
+            ))}
             <p className="text-xs text-slate-500 mb-6">
               {t.propozycjeDetailsPriceNote}
             </p>

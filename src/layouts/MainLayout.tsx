@@ -6,8 +6,9 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CookieBanner from "../components/CookieBanner";
 import ConsultantWidget from "../components/ConsultantWidget";
+import { VatNotice } from "../components/Vat";
 import { useLanguage } from "../lib/LanguageContext";
-import { CONTACT_PHONE } from "../lib/site";
+import { CONTACT_PHONE, IS_DE } from "../lib/site";
 
 type MainLayoutProps = {
   children?: React.ReactNode;
@@ -93,6 +94,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
 
       <Footer />
       <CookieBanner />
+      {IS_DE && <VatNotice />}
 
       {/* На вузьких екранах довгий підпис («Zostaw zapytanie») переноситься
           у два рядки. Висота кнопки зафіксована (h-11), тому блок лишається

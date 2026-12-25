@@ -7,8 +7,10 @@ import { checklistAsTextBlock } from "../lib/checklist";
 import { useLanguage } from "../lib/LanguageContext";
 import type { Language } from "../lib/i18n";
 import { nearestPv, nearestHeatPump, isExactPvMatch, pvFit } from '../lib/calculator-prices.generated';
-import { CONTACT_EMAIL, IS_DE } from '../lib/site';
+import { CONTACT_EMAIL, ENERGY_DE, IS_DE } from '../lib/site';
 import { eurToPln, formatEur, netSuffix, plnToEur } from '../lib/money';
+import { PV0_MAX_KWP, useVatMode, vatClassOf, vatLine, vatSummary, type VatMode, type VatPart } from '../lib/vat';
+import { VatLine, VatModeSwitch, renderEur } from '../components/Vat';
 
 /**
  * Жорстко вписані в калькулятор польські рядки. На solimax.pl повертається
@@ -221,6 +223,36 @@ function fmtPLN(n: number, lang: Language = "pl") {
   return v.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }) + " zł";
 }
 
+/**
+ * solimax.de: частини ціни калькулятора з класами ПДВ (src/lib/vat.ts).
+ * PV-пакет — 0 % за § 12 Abs. 3 UStG (до 30 kWp; більше — 19 %), тепловий насос — 19 %.
+ */
+function calcVatParts(pvSlug: string, pvKwp: number, pvNetPLN: number, hpNetPLN: number): VatPart[] {
+  const parts: VatPart[] = [
+    { netEur: plnToEur(pvNetPLN), cls: pvKwp > PV0_MAX_KWP ? "std19" : vatClassOf({ slug: pvSlug, category: "home" }) },
+  ];
+  if (hpNetPLN > 0) parts.push({ netEur: plnToEur(hpNetPLN), cls: vatClassOf({ category: "heatpumps" }) });
+  return parts;
+}
+
+/** solimax.de: сума за режимом ПДВ + підпис ставки (для листа-заявки). */
+function deVatText(parts: VatPart[], mode: VatMode, lang: Language): string {
+  const sm = vatSummary(parts, mode);
+  return `${formatEur(sm.amount)} ${vatLine(sm.kind, lang)}`;
+}
+
+/** solimax.de: сума з підписом ставки й ⓘ (результати калькулятора). */
+function DeVatAmount({ parts, className }: { parts: VatPart[]; className: string }) {
+  const mode = useVatMode();
+  const sm = vatSummary(parts, mode);
+  return (
+    <div className="flex flex-col items-end text-right">
+      <span className={className}>{formatEur(sm.amount)}</span>
+      <VatLine summary={sm} render={renderEur} />
+    </div>
+  );
+}
+
 /** Наша ціна: те саме число плюс єдиний на весь сайт суфікс. */
 function fmtNetto(n: number, lang: Language = "pl") {
   return `${fmtPLN(n, lang)} ${netSuffix(lang)}`;
@@ -314,12 +346,14 @@ function defaultWizardData(): WizardData {
  * Compute (simple v1)
  * NOTE: uses cfg as any to avoid type mismatch with your config.ts
  * --------------------------*/
-function computeResult(d: WizardData, cfgTyped: PricingConfig): CalcResult {
+function computeResult(d: WizardData, cfgTyped: PricingConfig, vatMode: VatMode = "pv0"): CalcResult {
   const cfg = cfgTyped as any;
 
   // Admin-configurable knobs (fallbacks)
-  const elecPriceAllIn = cfg?.energy?.elecPriceAllInPLN ?? 0.95;
-  const exportCreditPrice = cfg?.energy?.exportCreditPLN ?? 0.40;
+  // solimax.de: німецькі тарифи з site.ts (ENERGY_DE, у EUR); модель рахує в PLN,
+  // тому переводимо тим самим тестовим курсом, яким переводяться введені суми.
+  const elecPriceAllIn = IS_DE ? eurToPln(ENERGY_DE.elecPriceEurPerKwh) : (cfg?.energy?.elecPriceAllInPLN ?? 0.95);
+  const exportCreditPrice = IS_DE ? eurToPln(ENERGY_DE.exportCreditEurPerKwh) : (cfg?.energy?.exportCreditPLN ?? 0.40);
   const gasPriceAllIn = cfg?.energy?.gasPriceAllInPLN ?? 0.35; // per kWh(th) equiv, just placeholder
 
   const yieldKwhPerKwp = cfg?.energy?.pvYieldKwhPerKwp ?? 1000;
@@ -567,7 +601,11 @@ function computeResult(d: WizardData, cfgTyped: PricingConfig): CalcResult {
 
   dot = Math.min(dot, capex * 0.60); // sanity cap
 
-  const finance = Math.max(0, capex - dot);
+  // solimax.de: фінансується сума, яку клієнт бачить (з ПДВ за поточним режимом).
+  const capexToFinance = IS_DE
+    ? eurToPln(vatSummary(calcVatParts(pvPackage.slug, pvPackage.kwp, pvPackage.netto, heatingAddsCapex), vatMode).amount)
+    : capex;
+  const finance = Math.max(0, capexToFinance - dot);
   const monthlyPayment = d.payMode === "credit" ? annuityPayment(finance, d.creditYears, creditRateAnnual) : 0;
 
   const monthlyTotalAfter = monthlyAfterBills + monthlyPayment;
@@ -754,7 +792,9 @@ export default function CalculatorWizard() {
   // reload config button (so you can edit admin and re-open calc)
   const reloadCfg = () => setCfg(loadJSON(PRICING_KEY, DEFAULT_CONFIG));
 
-  const computed = useMemo(() => computeResult(data, cfg), [data, cfg]);
+  const vatMode = useVatMode();
+  const computed = useMemo(() => computeResult(data, cfg, vatMode), [data, cfg, vatMode]);
+  const vatParts = IS_DE ? calcVatParts(computed.pvPackageSlug, computed.pvKwp, computed.pricePvPLN, computed.priceHpPLN) : [];
 
   function goNext() {
     // step mapping:
@@ -1413,12 +1453,19 @@ export default function CalculatorWizard() {
 
         {/* Finance */}
         <div className="p-5 rounded-2xl border border-slate-200">
+          {IS_DE ? (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-sm text-slate-500">{t.calcCostDotations}</div>
+              <VatModeSwitch />
+            </div>
+          ) : (
           <div className="text-sm text-slate-500">{t.calcCostDotations}</div>
+          )}
 
           <div className="mt-4 space-y-3">
             <div className="flex items-center justify-between">
               <div className="text-slate-600">{t.calcGrossPrice}</div>
-              <div className="font-semibold">{fmtNetto(computed.capexPLN, language)}</div>
+              {IS_DE ? <DeVatAmount parts={vatParts} className="font-semibold" /> : <div className="font-semibold">{fmtNetto(computed.capexPLN, language)}</div>}
             </div>
 
             {/* solimax.de: польські дотації приховані (BEG/KfW у калькуляторі ще не змодельовані). */}
@@ -1456,7 +1503,7 @@ export default function CalculatorWizard() {
 
             <div className="flex items-center justify-between">
               <div className="text-slate-600">{t.calcAmountToFinance}</div>
-              <div className="font-semibold">{fmtNetto(computed.financePLN, language)}</div>
+              {IS_DE ? <DeVatAmount parts={vatParts} className="font-semibold" /> : <div className="font-semibold">{fmtNetto(computed.financePLN, language)}</div>}
             </div>
 
             {/* ЕТАП 1: Package type selection */}
@@ -1472,7 +1519,7 @@ export default function CalculatorWizard() {
               <div>
                   <div className="flex justify-between">
                     <span className="text-slate-600">{t.calcPvStoragePrice}</span>
-                    <span className="font-medium">{fmtNetto(computed.pricePvPLN, language)}</span>
+                    {IS_DE ? <DeVatAmount parts={vatParts.slice(0, 1)} className="font-medium" /> : <span className="font-medium">{fmtNetto(computed.pricePvPLN, language)}</span>}
                   </div>
                   <div className="text-[11px] text-slate-500">
                     {t.calcSelectedPackage}:{" "}
@@ -1488,7 +1535,7 @@ export default function CalculatorWizard() {
                 <div>
                   <div className="flex justify-between">
                     <span className="text-slate-600">{t.calcHeatPumpPrice} ({computed.heatPumpPowerKw} kW)</span>
-                    <span className="font-medium">{fmtNetto(computed.priceHpPLN, language)}</span>
+                    {IS_DE ? <DeVatAmount parts={vatParts.slice(1)} className="font-medium" /> : <span className="font-medium">{fmtNetto(computed.priceHpPLN, language)}</span>}
                   </div>
                   {computed.hpPackageSlug && computed.hpPackageName && (
                     <div className="text-[11px] text-slate-500">
@@ -1634,6 +1681,7 @@ export default function CalculatorWizard() {
                   inputs: data,
                   result: computed,
                   checklist: computed.checklistNeeded ? checklistAsTextBlock() : "",
+                  ...(IS_DE ? { site: "de", vatMode, priceShownEur: vatSummary(vatParts, vatMode).amount } : {}),
                 },
               };
 
@@ -1673,12 +1721,12 @@ export default function CalculatorWizard() {
                   `${t.calcPackage}: ${computed.packageType}`,
                   `PV ${fmtNum(computed.pvKwp)} kWp, ${t.calcStorage.toLowerCase()} ${computed.batteryKwh} kWh`
                     + (computed.pvFit.inTolerance ? "" : ` (${t.calcEngineeringSelectionShort})`),
-                  `${t.calcPvStoragePrice}: ${fmtNetto(computed.pricePvPLN, language)}`,
-                  computed.priceHpPLN > 0 ? `${t.calcHeatPumpPrice}: ${computed.heatPumpPowerKw} kW - ${fmtNetto(computed.priceHpPLN, language)}` : "",
+                  `${t.calcPvStoragePrice}: ${IS_DE ? deVatText(vatParts.slice(0, 1), vatMode, language) : fmtNetto(computed.pricePvPLN, language)}`,
+                  computed.priceHpPLN > 0 ? `${t.calcHeatPumpPrice}: ${computed.heatPumpPowerKw} kW - ${IS_DE ? deVatText(vatParts.slice(1), vatMode, language) : fmtNetto(computed.priceHpPLN, language)}` : "",
                   `${t.calcHeating}: ${heatingLabelText}`,
                   `${t.calcInstallOption}: ${installLabelText}`,
                   ``,
-                  `${t.calcGrossPrice}: ${fmtNetto(computed.capexPLN, language)}`,
+                  `${t.calcGrossPrice}: ${IS_DE ? deVatText(vatParts, vatMode, language) : fmtNetto(computed.capexPLN, language)}`,
                   IS_DE ? "" : `${t.calcEstimatedDotation}: ${fmtPLN(computed.dotacjaPLN, language)}`,
                   `${t.calcBefore}: ${fmtPLN(computed.monthlyBeforePLN, language)}`,
                   `${t.calcTotalAfter}: ${fmtPLN(computed.monthlyTotalAfterPLN, language)}`,

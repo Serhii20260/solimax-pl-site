@@ -3,6 +3,8 @@ import { useEffect, useRef } from 'react';
 import type { Package } from '../lib/api';
 import { CATEGORY_LABELS, TIER_LABELS } from '../lib/api';
 import { sanitizeHtml } from '../lib/sanitize';
+import { IS_DE } from '../lib/site';
+import { VatPrice } from './Vat';
 
 interface PackageModalProps {
   pkg: Package | null;
@@ -119,7 +121,11 @@ export default function PackageModal({ pkg, isOpen, onClose }: PackageModalProps
             {pkg.priceLabel && (
               <div className="py-4 px-5 rounded-xl bg-slate-50 border border-slate-200">
                 <div className="text-sm text-slate-500 mb-1">Cena orientacyjna</div>
+                {IS_DE ? (
+                  <VatPrice label={pkg.priceLabel} subject={{ ...pkg, slug: (pkg as { slug?: string }).slug ?? pkg.id }} className="text-xl font-semibold text-slate-900" />
+                ) : (
                 <div className="text-xl font-semibold text-slate-900">{pkg.priceLabel}</div>
+                )}
               </div>
             )}
 

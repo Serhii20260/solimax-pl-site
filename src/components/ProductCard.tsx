@@ -1,6 +1,9 @@
 // src/components/ProductCard.tsx
 import { useState } from "react";
 import { useLanguage } from "../lib/LanguageContext";
+import { IS_DE } from "../lib/site";
+import type { VatSubject } from "../lib/vat";
+import { VatPrice } from "./Vat";
 
 interface ProductCardProps {
   id: string;
@@ -13,6 +16,8 @@ interface ProductCardProps {
   price: number | string | null | undefined;
   onBuy: (id: string, title: string, price: number | string | null | undefined, priceLabel: string, imageUrl: string) => void;
   onDetails: (slug: string) => void;
+  /** solimax.de: дані для класу ПДВ (категорія/підкатегорія). */
+  vatSubject?: VatSubject;
 }
 
 export default function ProductCard({
@@ -26,6 +31,7 @@ export default function ProductCard({
   price,
   onBuy,
   onDetails,
+  vatSubject,
 }: ProductCardProps) {
   const { t } = useLanguage();
   const [bought, setBought] = useState(false);
@@ -97,7 +103,11 @@ export default function ProductCard({
           )}
         </div>
 
+        {IS_DE ? (
+          <VatPrice label={priceLabel} subject={vatSubject ?? slug} className="text-xl font-bold text-slate-900" wrapClassName="mt-auto" />
+        ) : (
         <div className="text-xl font-bold text-slate-900 mt-auto">{priceLabel}</div>
+        )}
 
         {/* Buttons */}
         <div className="flex gap-2 pt-1 border-t border-slate-200">
