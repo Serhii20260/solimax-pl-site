@@ -1,6 +1,6 @@
 // src/pages/AnkerOrder.tsx
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { formatZlotyAmount, formatCartAmount, normalizeCartPrice, useCart } from "../lib/CartContext";
 import { apiUrl } from "../lib/api";
 import { useLanguage } from "../lib/LanguageContext";
@@ -8,6 +8,31 @@ import { IS_DE } from "../lib/site";
 import { formatEur } from "../lib/money";
 import { vatText } from "../lib/vat";
 import { CartVatTotal, useCartVat } from "../components/Vat";
+
+// solimax.de: Pflichtangaben unmittelbar vor der Bestellschaltfläche
+// (§ 312j Abs. 2 BGB, Art. 246a § 1 EGBGB) — узгоджено з AGB §§ 3, 5, 6.
+const DE_ORDER_INFO = {
+  de: {
+    delivery: "Lieferung innerhalb Deutschlands, Lieferzeit bis zu 4 Wochen ab Vertragsschluss (bei Vorkasse ab Zahlungseingang).",
+    payment: "Zahlung per Vorkasse (Banküberweisung). Die Zahlungsaufforderung erhalten Sie mit der Auftragsbestätigung per E-Mail.",
+    legalBefore: "Es gelten unsere",
+    agb: "AGB",
+    and: "und die",
+    widerruf: "Widerrufsbelehrung",
+    privacyBefore: ". Hinweise zum Datenschutz:",
+    privacy: "Datenschutzerklärung",
+  },
+  en: {
+    delivery: "Delivery within Germany, delivery time up to 4 weeks from conclusion of the contract (for prepayment: from receipt of payment).",
+    payment: "Payment by prepayment (bank transfer). You will receive the payment request with the order confirmation by e-mail.",
+    legalBefore: "Our",
+    agb: "Terms and Conditions (AGB)",
+    and: "and the",
+    widerruf: "cancellation policy",
+    privacyBefore: " apply. Privacy information:",
+    privacy: "Privacy Policy",
+  },
+} as const;
 
 export default function AnkerOrder() {
   const navigate = useNavigate();
@@ -170,7 +195,7 @@ export default function AnkerOrder() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-1">{t.orderEmailLabel}</label>
-                    <input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full rounded-xl border border-slate-300 px-4 py-3 focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 outline-none" placeholder="jan@example.com" />
+                    <input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full rounded-xl border border-slate-300 px-4 py-3 focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 outline-none" placeholder={IS_DE ? "max@example.de" : "jan@example.com"} />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 mb-1">{t.orderAddressLabel}</label>
@@ -188,6 +213,23 @@ export default function AnkerOrder() {
                       <span>{vatText(language).declaration}</span>
                     </label>
                   )}
+                  {IS_DE && (() => {
+                    const i = DE_ORDER_INFO[language === "en" ? "en" : "de"];
+                    return (
+                      <div className="space-y-1.5 rounded-xl bg-white p-4 text-sm text-slate-600" data-order-info>
+                        <p>{i.delivery}</p>
+                        <p>{i.payment}</p>
+                        <p>
+                          {i.legalBefore}{" "}
+                          <Link to="/agb" target="_blank" className="underline hover:text-slate-900">{i.agb}</Link>{" "}
+                          {i.and}{" "}
+                          <Link to="/widerrufsbelehrung" target="_blank" className="underline hover:text-slate-900">{i.widerruf}</Link>
+                          {i.privacyBefore}{" "}
+                          <Link to="/datenschutz" target="_blank" className="underline hover:text-slate-900">{i.privacy}</Link>.
+                        </p>
+                      </div>
+                    );
+                  })()}
                   <button type="submit" disabled={isLoading} className="w-full rounded-xl bg-yellow-500 px-6 py-4 text-lg font-semibold text-black hover:bg-yellow-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
                     {isLoading ? t.orderSending : t.orderSubmit}
                   </button>
