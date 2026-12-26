@@ -58,8 +58,8 @@ export default function ONas() {
         {IS_DE && (
           <p className="mx-auto mt-8 max-w-3xl text-center text-sm text-slate-500">
             {language === "en"
-              ? "* Since 2020, our founding team and our installation partners have planned and installed more than 1,000 systems in Germany — at that time on behalf of other specialist companies. Solimax UG (haftungsbeschränkt) was founded in 2026 and brings this experience together."
-              : "* Seit 2020 haben unser Gründerteam und unsere Montagepartner in Deutschland über 1.000 Anlagen geplant und installiert – damals im Auftrag anderer Fachbetriebe. Die Solimax UG (haftungsbeschränkt) wurde 2026 gegründet und bündelt diese Erfahrung."}
+              ? "* Since 2020, our founding team and our installation partners have planned and installed more than 1,000 systems in Germany — at that time on behalf of other specialist companies. Solimax UG (haftungsbeschränkt) brings this experience together."
+              : "* Seit 2020 haben unser Gründerteam und unsere Montagepartner in Deutschland über 1.000 Anlagen geplant und installiert – damals im Auftrag anderer Fachbetriebe. Die Solimax UG (haftungsbeschränkt) bündelt diese Erfahrung."}
           </p>
         )}
       </section>
