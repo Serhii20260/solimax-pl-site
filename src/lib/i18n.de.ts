@@ -706,7 +706,7 @@ export const de: Record<TranslationKey, string> = {
     contactFormThankYouMsg: "Wir melden uns so schnell wie möglich bei Ihnen.",
     contactFormSubmitAnother: "Weitere Anfrage senden",
     contactProductType: "Produktart",
-    contactProductPV: "Photovoltaik (PV)",
+    contactProductPV: "Photovoltaik, Speicher, Carport (auch Gewerbe)",
     contactProductHeatPump: "Wärmepumpe",
     contactName: "Vor- und Nachname",
     contactNamePlaceholder: "Ihr Name",

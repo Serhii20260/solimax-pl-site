@@ -281,11 +281,11 @@ export default function PropozycjeDetails() {
 
             {/* Package inclusions description - beside image */}
             <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-3">
-              <p className="text-xl font-semibold text-slate-700 leading-relaxed">
+              <p className={IS_DE ? "text-base font-medium text-slate-700 leading-relaxed" : "text-xl font-semibold text-slate-700 leading-relaxed"}>
                 {t.propozycjeDetailsIncludedText}
               </p>
               {isHeatPump && (
-                <p className="text-xl font-semibold text-slate-700 leading-relaxed">
+                <p className={IS_DE ? "text-base font-medium text-slate-700 leading-relaxed" : "text-xl font-semibold text-slate-700 leading-relaxed"}>
                   {t.propozycjeDetailsHeatPumpIncludedText}
                 </p>
               )}

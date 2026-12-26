@@ -111,4 +111,5 @@ export const enDeOverrides: Partial<Record<TranslationKey, string>> = {
   legalCookiesSection4P1: "We do not embed external services that set cookies. Fonts and content are loaded from our own server.",
   propozycjeHeroSubtitle: "From your home to a commercial system – specific equipment, transparent price, delivery and installation included.",
   propozycjeAnkerSectionSubtitle: "Anker SOLIX – home systems with energy storage as a complete package including delivery and installation.",
+  contactProductPV: "Photovoltaics, storage, carport (also commercial)",
 };
