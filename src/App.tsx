@@ -64,9 +64,9 @@ export default function App() {
         <Route path="contact" element={<Suspense fallback={<RouteFallback />}><Kontakt /></Suspense>} />
 
         <Route path="o-nas" element={<Suspense fallback={<RouteFallback />}><ONas /></Suspense>} />
-        <Route path="anker" element={<Suspense fallback={<RouteFallback />}><Anker /></Suspense>} />
-        <Route path="anker/:slug" element={<Suspense fallback={<RouteFallback />}><AnkerProductDetails /></Suspense>} />
-        <Route path="zamow" element={<Suspense fallback={<RouteFallback />}><AnkerOrder /></Suspense>} />
+        <Route path="anker" element={IS_DE ? <Navigate to="/propozycje" replace /> : <Suspense fallback={<RouteFallback />}><Anker /></Suspense>} />
+        <Route path="anker/:slug" element={IS_DE ? <Navigate to="/propozycje" replace /> : <Suspense fallback={<RouteFallback />}><AnkerProductDetails /></Suspense>} />
+        <Route path="zamow" element={IS_DE ? <Navigate to="/propozycje" replace /> : <Suspense fallback={<RouteFallback />}><AnkerOrder /></Suspense>} />
         <Route path="carport" element={<Suspense fallback={<RouteFallback />}><Carport /></Suspense>} />
         <Route path="propozycje" element={<Suspense fallback={<RouteFallback />}><Propozycje /></Suspense>} />
         <Route path="propozycje/:slug" element={<Suspense fallback={<RouteFallback />}><PropozycjeDetails /></Suspense>} />

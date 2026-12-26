@@ -37,7 +37,8 @@ export default function Navbar() {
     { to: "/biznes", label: t.forBusiness },
     { to: "/carport", label: "Carport" },
     { to: "/pompy-ciepla", label: t.heatPumps },
-    { to: "/anker", label: "Anker SOLIX" },
+    // solimax.de: поки лише пакети — окремі прилади Anker не продаємо (26.12.2026)
+    ...(IS_DE ? [] : [{ to: "/anker", label: "Anker SOLIX" }]),
     { to: "/propozycje", label: t.proposals },
     { to: "/finansowanie", label: t.financing },
   ];
@@ -180,7 +181,7 @@ export default function Navbar() {
           {IS_DE && <VatModeSwitch />}
 
           {/* Cart icon */}
-          <button
+          {!IS_DE && (<button
             onClick={() => setCartOpen(true)}
             className="relative p-2 rounded-xl hover:bg-slate-100 transition-colors"
             aria-label={t.cartTitle}
@@ -193,13 +194,13 @@ export default function Navbar() {
                 {totalItems}
               </span>
             )}
-          </button>
+          </button>)}
         </nav>
 
         {/* Mobile: language + cart + burger */}
         <div className="flex items-center gap-2 md:hidden">
         {languageSwitcher}
-        <button
+        {!IS_DE && (<button
           onClick={() => setCartOpen(true)}
           className="relative p-2 rounded-xl hover:bg-slate-100 transition-colors"
           aria-label={t.cartTitle}
@@ -212,7 +213,7 @@ export default function Navbar() {
               {totalItems}
             </span>
           )}
-        </button>
+        </button>)}
 
         {/* Mobile burger */}
         <button
@@ -264,7 +265,7 @@ export default function Navbar() {
       )}
     </header>
 
-    <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} />
+    {!IS_DE && <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} />}
     </>
   );
 }

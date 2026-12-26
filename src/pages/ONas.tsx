@@ -1,10 +1,10 @@
 // src/pages/ONas.tsx
 import LeadFormSection from "../components/LeadFormSection";
 import { useLanguage } from "../lib/LanguageContext";
-import { asset } from "../lib/site";
+import { asset, IS_DE } from "../lib/site";
 
 export default function ONas() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <main className="flex flex-col">
 
@@ -49,10 +49,19 @@ export default function ONas() {
             <div className="text-slate-500">{t.oNasStatsWorks}</div>
           </div>
           <div className="text-center">
-            <div className="text-5xl font-bold text-slate-900 mb-2">EU</div>
+            <div className="text-5xl font-bold text-slate-900 mb-2">{IS_DE ? "2026" : "EU"}</div>
             <div className="text-slate-500">{t.oNasStatsMarketLabel}</div>
           </div>
         </div>
+        {/* solimax.de: цифри — досвід команди та монтажних партнерів до заснування UG
+            (власник, 26.12.2026); прямо сказано, чий це досвід (UWG § 5). */}
+        {IS_DE && (
+          <p className="mx-auto mt-8 max-w-3xl text-center text-sm text-slate-500">
+            {language === "en"
+              ? "* Since 2020, our founding team and our installation partners have planned and installed more than 1,000 systems in Germany — at that time on behalf of other specialist companies. Solimax UG (haftungsbeschränkt) was founded in 2026 and brings this experience together."
+              : "* Seit 2020 haben unser Gründerteam und unsere Montagepartner in Deutschland über 1.000 Anlagen geplant und installiert – damals im Auftrag anderer Fachbetriebe. Die Solimax UG (haftungsbeschränkt) wurde 2026 gegründet und bündelt diese Erfahrung."}
+          </p>
+        )}
       </section>
 
       {/* IDEOLOGY */}
